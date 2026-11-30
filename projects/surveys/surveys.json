@@ -854,7 +854,8 @@
       "featured": false,
       "order": 1,
       "published_at": "2026-04-08",
-      "updated_at": "2026-04-08"
+      "updated_at": "2026-04-08",
+      "preview_embed_url": "https://vla-agentic-robotics-preview.pages.dev/"
     },
     {
       "slug": "survey-robot-hand-tactile-sensor",
