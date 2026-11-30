@@ -785,8 +785,8 @@
         "en": "Toward Agentic Robotics"
       },
       "description": {
-        "ko": "LLM 기반 로봇 계획부터 VLA, Code as Policy, 에이전틱 로보틱스까지의 진화를 추적하는 서베이. 에이전틱 코딩과 에이전틱 로보틱스를 7가지 차원에서 비교하여 물리 세계의 근본적 차이를 조명합니다.",
-        "en": "A survey tracing the evolution from LLM-based planning through VLA and Code as Policy to agentic robotics. Compares agentic coding vs agentic robotics across 7 dimensions to illuminate fundamental differences in the physical world."
+        "ko": "에이전틱 로봇은 어떻게 상황을 판단하고 움직이며, 실험에서 얻은 경험으로 개선되는가. 4부 11장.",
+        "en": "How do agentic robots make decisions, act, and improve through experiments? Four parts, eleven chapters."
       },
       "cover_image": "/images/projects/survey-korea-vla-agentic-robotics-cover.webp",
       "tech_stack": [
@@ -798,48 +798,48 @@
       ],
       "toc": [
         {
-          "ko": "서론: 코딩→로보틱스",
-          "en": "Intro: Coding→Robotics"
+          "ko": "서론 — Agentic Coding에서 Agentic Robotics로",
+          "en": "Introduction — From Agentic Coding to Agentic Robotics"
         },
         {
-          "ko": "LLM as Planner",
-          "en": "LLM as Planner"
+          "ko": "LLM as Planner — 제로샷 계획과 그라운딩",
+          "en": "LLM as Planner — Zero-Shot Planning and Grounding"
         },
         {
-          "ko": "Code as Policies",
-          "en": "Code as Policies"
+          "ko": "Code as Policies — 코드로 로봇을 제어하다",
+          "en": "Code as Policies — Programming Robot Control"
         },
         {
-          "ko": "VLA 모델의 부상",
-          "en": "Rise of VLA Models"
+          "ko": "Vision-Language-Action 모델의 부상",
+          "en": "The Rise of Vision-Language-Action Models"
         },
         {
-          "ko": "계층적 계획 수립",
-          "en": "Hierarchical Planning"
+          "ko": "계층적 계획 — 고수준에서 저수준으로",
+          "en": "Hierarchical Planning — From High-Level to Low-Level"
         },
         {
-          "ko": "저수준 제어: 확산정책",
-          "en": "Low-Level: Diffusion"
+          "ko": "저수준 제어 — Diffusion Policy와 3D 표현",
+          "en": "Low-Level Control — Diffusion Policy and 3D Representations"
         },
         {
           "ko": "메모리와 세계 표현",
-          "en": "Memory & World Model"
+          "en": "Memory and World Representation"
         },
         {
-          "ko": "폐루프 에이전트",
-          "en": "Closed-Loop Agents"
+          "ko": "폐루프 에이전틱 시스템",
+          "en": "Closed-Loop Agentic Systems"
         },
         {
-          "ko": "Sim-to-Real 전이",
-          "en": "Sim-to-Real Transfer"
+          "ko": "Sim-to-Real과 Real-to-Sim-to-Real",
+          "en": "Sim-to-Real and Real-to-Sim-to-Real"
         },
         {
-          "ko": "코딩 vs 로보틱스",
-          "en": "Coding vs Robotics"
+          "ko": "에이전트와 제어기 — 어디서 결정을 내리는가",
+          "en": "Agents and Controllers — Where Decisions Happen"
         },
         {
-          "ko": "부록: 코딩 에이전트",
-          "en": "Appendix: Code Agents"
+          "ko": "로봇의 개선 루프 — 실패에서 다음 배포까지",
+          "en": "Improving Robots — From Failure to Redeployment"
         }
       ],
       "links": [
@@ -854,7 +854,7 @@
       "featured": false,
       "order": 1,
       "published_at": "2026-04-08",
-      "updated_at": "2026-04-08",
+      "updated_at": "2026-11-30",
       "preview_embed_url": "https://vla-agentic-robotics-preview.pages.dev/"
     },
     {
