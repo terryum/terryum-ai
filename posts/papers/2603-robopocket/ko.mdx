@@ -1,0 +1,76 @@
+---
+locale: "ko"
+title: "RoboPocket: 스마트폰 AR로 로봇 정책을 교정하다"
+summary: "RoboPocket은 스마트폰 AR에 로봇 정책의 예측 궤적을 표시해 실패 가능성이 높은 상태에서 교정 시연을 수집한다. 네 조작 과제의 평가에서 오프라인 시연만 늘리는 방식보다 데이터 효율이 최대 2배 높았다."
+card_summary: "RoboPocket은 로봇 정책이 다음에 움직일 경로를 스마트폰 AR로 보여준다. 사용자가 실패할 만한 상태를 찾아 교정 시연을 추가하면, 갱신된 정책을 수분 안에 확인할 수 있다."
+terrys_memo: ""
+references:
+  - title: "Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots"
+    author: "Chi et al. (2024)"
+    description: "휴대형 시연 인터페이스와 정책 학습 코드의 기반이 된 연구다."
+    arxiv_url: "https://arxiv.org/abs/2402.10329"
+    scholar_url: "https://scholar.google.com/scholar?q=2402.10329"
+    category: "foundational"
+  - title: "A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning"
+    author: "Ross, Gordon, and Bagnell (2011)"
+    description: "정책이 실제로 방문하는 상태에서 전문가 행동을 수집하는 DAgger를 제안했다."
+    arxiv_url: "https://arxiv.org/abs/1011.0686"
+    scholar_url: "https://scholar.google.com/scholar?q=1011.0686"
+    category: "foundational"
+  - title: "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion"
+    author: "Chi et al. (2023)"
+    description: "RoboPocket이 실험에 사용한 CNN 기반 시각운동 정책의 출처다."
+    arxiv_url: "https://arxiv.org/abs/2303.04137"
+    scholar_url: "https://scholar.google.com/scholar?q=2303.04137"
+    category: "foundational"
+  - title: "ARCap: Collecting High-quality Human Demonstrations for Robot Learning with Augmented Reality Feedback"
+    author: "Chen et al. (2025)"
+    description: "AR 피드백으로 시연 품질을 높인 연구다. RoboPocket이 현재 정책의 예측 궤적을 표시하는 방식과 비교해 볼 수 있다."
+    arxiv_url: "https://arxiv.org/abs/2410.08464"
+    scholar_url: "https://scholar.google.com/scholar?q=2410.08464"
+    category: "recent"
+---
+
+## TL;DR
+
+RoboPocket은 로봇 정책이 다음에 움직일 경로를 스마트폰 AR로 보여준다. 사용자가 실패할 만한 상태를 찾아 교정 시연을 추가하면, 갱신된 정책을 수분 안에 확인할 수 있다.
+
+## 문제
+
+휴대형 그리퍼를 쓰면 실험실 밖에서도 조작 시연을 모을 수 있다. 하지만 수집 중에 현재 정책의 행동을 볼 수 없으면, 같은 시연을 더 모아도 정책이 자주 실패하는 상태가 빠질 수 있다. DAgger는 정책을 실행하고 그 과정에서 마주친 상태에 전문가의 행동을 덧붙이지만, 실물 로봇으로 매번 실행하려면 시간과 장비가 필요하다. RoboPocket은 정책을 실제로 실행하기 전에 그 행동을 보고 교정 데이터를 수집할 방법을 제안한다.
+
+## 핵심 아이디어
+
+스마트폰에 연결한 휴대형 그리퍼를 장면 속에서 움직이면 서버가 현재 관측에 대한 정책의 다음 궤적을 예측한다. 앱은 그 궤적을 실제 장면에 겹쳐 보여준다. 예를 들어 분류 순서가 중요한 작업에서 정책이 엉뚱한 블록을 향하면, 사용자는 그 상태에서 올바른 블록을 집는 동작을 기록할 수 있다. 학습 서버가 교정 데이터를 반영하면 같은 상태에서 새 정책을 다시 조회한다.
+
+<Figure src="./fig-3.png" caption={"Figure 3: 왼쪽에서 사용자는 AR 미리보기로 분포 밖 상태와 실패 가능성을 찾아 교정 시연을 수집한다. 오른쪽에서 수집 데이터는 데이터 서버로 들어오고, 학습 서버가 RLPD 샘플링 [2]으로 온라인 미세조정한 가중치를 추론 서버로 보낸다. iPhone은 갱신된 예측을 150ms 이내에 받으므로 로봇을 가동하지 않고도 수분 안에 정책을 개선하는 과정을 반복할 수 있다."} number={3} />
+
+<Collapsible title="구체적 방법">
+
+1. **시연 기록과 검증**. iPhone Pro와 어안 렌즈가 장면을 기록하고, 위치와 자세는 시각 관성 오도메트리로 추정한다. 외장 센서는 그리퍼의 개방 폭을 측정한다. 앱은 추적 이상과 기구학적 제약 위반을 시각·햅틱 피드백으로 알리고, 두 장치를 동기화해 양팔 시연도 기록한다.
+2. **실패가 예상되는 상태를 찾는 과정**. 사용자가 버튼을 눌러 현재 관측을 GPU 서버에 보내면 CNN 기반 Diffusion Policy가 예측한 말단장치 자세들을 받는다. 화면에 표시된 가상 동전의 위치와 방향으로 각 자세를 읽을 수 있다. 어안 왜곡을 보정해 궤적을 장면에 맞춘다. 저자들은 Wi-Fi 환경에서 추론 응답이 150ms 이내였다고 보고했다.
+3. **비동기 미세조정**. 학습 서버는 각 배치에 초기 시연과 새 교정 데이터를 절반씩 섞어 기존 행동을 유지하면서 교정을 반영한다. 실험에서는 100 학습 스텝마다 추론 서버의 가중치를 갱신했다. 사용자는 학습이 진행되는 동안에도 계속 시연을 수집할 수 있다.
+
+<Figure src="./fig-4.png" caption={"Figure 4: 가상 동전의 위치와 방향으로 말단장치의 예측 자세를 나타낸다."} number={4} />
+
+</Collapsible>
+
+## 주요 결과
+
+- **오프라인 시연과의 비교**. 블록 분류, 양념 붓기, 수건 접기, 양팔 과자 담기에서 RoboPocket의 즉시 정책 반복은 더 큰 오프라인 데이터셋으로 학습한 정책과 비슷하거나 높은 점수를 기록했다. 논문은 데이터 효율이 **최대 2배** 높았다고 보고한다.
+- **블록 분류에서 DAgger와의 비교**. 초기 시연 100개와 교정 50개를 각 방법에 제공하고 정책마다 로봇에서 20회 평가했다. 로봇 기반 온라인 DAgger에서 RoboPocket으로 바꾸었을 때 정규화 점수는 **0.88 → 0.91**, 교정 시연당 평균 수집 시간은 **91.5초 → 55.7초**였다.
+- **여러 장소에서의 정책 적응**. 네 장소에서 각 12개씩 교정 시연을 수집하자 두 어려운 장소의 점수가 각각 **0.42 → 0.82**, **0.52 → 0.81**로 올랐다. 교정 48개를 한 곳에 집중했을 때보다 네 곳에 나눴을 때 나머지 세 장소의 평균 점수가 0.87에서 0.93으로 올랐다. 이 세 장소도 분산 수집에 참여했다.
+
+<Figure src="./tab-1.png" caption={"Table 1: 블록 분류에서 DAgger와 비교했다. 각 정책은 초기 시연 100개와 교정 시연 50개를 사용했으며, 로봇에서 20회씩 평가했다."} number={1} />
+
+## 달성점과 한계점
+
+- 현장에서 현재 정책을 조회하고, 필요한 교정을 기록하고, 수분 뒤 갱신된 정책을 다시 조회하는 과정을 하나의 휴대형 시스템으로 구현했다. 여러 수집자가 하나의 정책을 공동으로 개선할 수 있음을 보였다.
+- **저자가 밝힌 한계**. 운동 궤적은 위치나 자세 오차를 보여주지만 힘, 마찰, 순응성이 좌우하는 실패는 가려내기 어렵다. 사람 손으로 움직인 그리퍼가 방문하는 상태도 실제 로봇 정책이 방문하는 상태와 다를 수 있다. 정책을 조회하려면 네트워크가 필요하며, 장시간 수집에서는 기기 무게가 부담이 될 수 있다.
+- 🤖 교정 데이터를 전혀 제공하지 않은 별도 장소를 평가에 추가하면, 여러 장소에서 모은 교정이 새로운 환경에 얼마나 전이되는지 확인할 수 있다.
+
+[논문 v3](https://arxiv.org/html/2603.05504v3) · [프로젝트와 시연 영상](https://robo-pocket.github.io/)
+
+## Terry's memo
+
+- *(None)*

@@ -1,0 +1,76 @@
+---
+locale: "en"
+title: "RoboPocket: Correcting Robot Policies with Smartphone AR"
+summary: "RoboPocket previews robot trajectories in smartphone AR and gathers corrective demonstrations where a policy is likely to fail. Across four manipulation tasks, the authors report up to twice the data efficiency of adding offline demonstrations."
+card_summary: "RoboPocket shows where a robot policy would move next through smartphone AR. Users can correct likely failures and query the updated policy within minutes."
+terrys_memo: ""
+references:
+  - title: "Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots"
+    author: "Chi et al. (2024)"
+    description: "RoboPocket builds on UMI’s handheld teaching interface and policy training code."
+    arxiv_url: "https://arxiv.org/abs/2402.10329"
+    scholar_url: "https://scholar.google.com/scholar?q=2402.10329"
+    category: "foundational"
+  - title: "A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning"
+    author: "Ross, Gordon, and Bagnell (2011)"
+    description: "Introduces DAgger, which motivates correcting the states a policy is likely to encounter."
+    arxiv_url: "https://arxiv.org/abs/1011.0686"
+    scholar_url: "https://scholar.google.com/scholar?q=1011.0686"
+    category: "foundational"
+  - title: "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion"
+    author: "Chi et al. (2023)"
+    description: "RoboPocket uses a CNN-based version of this visuomotor policy for its experiments."
+    arxiv_url: "https://arxiv.org/abs/2303.04137"
+    scholar_url: "https://scholar.google.com/scholar?q=2303.04137"
+    category: "foundational"
+  - title: "ARCap: Collecting High-quality Human Demonstrations for Robot Learning with Augmented Reality Feedback"
+    author: "Chen et al. (2025)"
+    description: "Uses AR feedback to guide demonstration quality and provides context for RoboPocket’s policy-trajectory preview."
+    arxiv_url: "https://arxiv.org/abs/2410.08464"
+    scholar_url: "https://scholar.google.com/scholar?q=2410.08464"
+    category: "recent"
+---
+
+## TL;DR
+
+RoboPocket shows where a robot policy would move next through smartphone AR. Users can correct likely failures and query the updated policy within minutes.
+
+## Problem
+
+Handheld grippers let people record real-world manipulation demonstrations outside the lab. When collectors cannot see what the current policy would do, additional demonstrations can still miss states where that policy fails. DAgger labels states reached during policy execution, which requires time and access to a physical robot. RoboPocket asks how people can inspect a policy and collect targeted corrections before putting it on a robot.
+
+## Core idea
+
+As a collector moves a smartphone-mounted gripper through the scene, a server predicts what the current policy would do from that observation. The phone overlays the predicted trajectory on the live view. If the policy heads toward the wrong block in a sorting task, the collector can demonstrate the correct grasp from that state. Once the trainer incorporates the correction, the collector can query the revised policy from the same setup.
+
+<Figure src="./fig-3.png" caption={"Figure 3: On the left, AR previews help users spot out-of-distribution states and impending failures while collecting corrections. On the right, the data server streams corrections to a trainer that samples with the RLPD scheme [2] and sends updated weights to the inference server. The iPhone receives new predictions in under 150 ms, and the policy can be revised within minutes without running a robot."} number={3} />
+
+<Collapsible title="Method details">
+
+1. **Record and verify demonstrations**. An iPhone Pro with a fisheye lens captures the scene, visual–inertial odometry estimates pose, and an external sensor measures gripper width. The app flags tracking and kinematic problems through visual and haptic feedback. Two synchronized devices can capture bimanual demonstrations.
+2. **Probe likely failures**. A button sends the current observation to a GPU server, where a CNN-based Diffusion Policy predicts a sequence of end-effector poses. Oriented virtual coins show those poses, with the projection adjusted for fisheye distortion. The authors report responses within 150 ms on Wi-Fi.
+3. **Fine-tune asynchronously**. The trainer draws half of each batch from the original demonstrations and half from the correction buffer to retain earlier behaviors while adapting. In the experiments it synchronized weights to the inference server every 100 training steps, allowing collection to continue during training.
+
+<Figure src="./fig-4.png" caption={"Figure 4: Virtual coins show the end effector’s predicted positions and orientations."} number={4} />
+
+</Collapsible>
+
+## Main results
+
+- **Against offline data scaling**. Across block sorting, seasoning pouring, towel folding, and bimanual snack bagging, Instant PI matched or exceeded models trained on larger offline datasets. The paper reports **up to 2×** the data efficiency.
+- **Against DAgger on block sorting**. With 100 initial demonstrations, 50 corrections per method, and 20 robot evaluations per policy, Instant PI scored **0.91 versus 0.88** for robot online DAgger. Mean collection time fell from **91.5 to 55.7 seconds per correction**.
+- **Adaptation across scenes**. Four collectors supplied 12 corrections each. Scores in two challenging scenes rose from **0.42 to 0.82** and **0.52 to 0.81**. With the same 48-correction budget, spreading corrections across four rooms yielded a mean score of 0.93 on the other three rooms, up from 0.87 when corrections came from one room. Those three rooms also contributed corrections in the distributed condition.
+
+<Figure src="./tab-1.png" caption={"Table 1: DAgger baselines for block sorting, with 100 initial demonstrations, 50 corrections, and 20 evaluation runs for each policy."} number={1} />
+
+## Achievements and limitations
+
+- The system puts policy preview, targeted correction, and a fresh policy query within minutes into a single portable workflow. It also shows that several collectors can adapt a shared policy from their own environments.
+- **Author-noted limitations**. The preview exposes pose errors, while force, friction, and compliance failures can be difficult to infer from motion. The handheld rig can visit a different distribution of states from an actual robot rollout. Remote feedback requires connectivity, and extended use can be tiring.
+- 🤖 Evaluating in additional rooms that supply zero corrections would test how well the distributed updates transfer to new environments.
+
+[Paper v3](https://arxiv.org/html/2603.05504v3) · [Project and demonstration videos](https://robo-pocket.github.io/)
+
+## Terry's memo
+
+- *(None)*

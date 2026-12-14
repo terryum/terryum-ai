@@ -1,0 +1,217 @@
+{
+  "post_id": "2603-robopocket",
+  "slug": "2603-robopocket",
+  "post_number": 94,
+  "published_at": "2026-12-14T10:50:50+09:00",
+  "updated_at": "2026-12-14T10:50:50+09:00",
+  "status": "published",
+  "visibility": "public",
+  "content_type": "papers",
+  "node_type": "paper",
+  "source_title": "RoboPocket: Improve Robot Policies Instantly with Your Phone",
+  "source_author": "Junjie Fang, Wendi Chen, Han Xue, Fangyuan Zhou, Tian Le, Yi Wang, Yuting Zhang, Jun Lv, Chuan Wen, Cewu Lu",
+  "source_authors_full": [
+    {
+      "name": "Junjie Fang",
+      "affiliation": "Shanghai Jiao Tong University; Noematrix Ltd."
+    },
+    {
+      "name": "Wendi Chen",
+      "affiliation": "Shanghai Jiao Tong University; Shanghai Innovation Institute"
+    },
+    {
+      "name": "Han Xue",
+      "affiliation": "Shanghai Jiao Tong University; Noematrix Ltd."
+    },
+    {
+      "name": "Fangyuan Zhou",
+      "affiliation": "Shanghai Jiao Tong University; Shanghai Innovation Institute"
+    },
+    {
+      "name": "Tian Le",
+      "affiliation": "Shanghai Jiao Tong University; Noematrix Ltd."
+    },
+    {
+      "name": "Yi Wang",
+      "affiliation": "Shanghai Jiao Tong University; Shanghai Innovation Institute"
+    },
+    {
+      "name": "Yuting Zhang",
+      "affiliation": "Noematrix Ltd."
+    },
+    {
+      "name": "Jun Lv",
+      "affiliation": "Noematrix Ltd."
+    },
+    {
+      "name": "Chuan Wen",
+      "affiliation": "Shanghai Jiao Tong University"
+    },
+    {
+      "name": "Cewu Lu",
+      "affiliation": "Shanghai Jiao Tong University; Shanghai Innovation Institute; Noematrix Ltd."
+    }
+  ],
+  "source_date": "2026-03-05",
+  "source_latest_revision_date": "2026-10-19",
+  "source_version": "v3",
+  "source_type": "arXiv",
+  "source_venue": "CoRL 2026",
+  "arxiv_id": "2603.05504",
+  "doi": "10.48550/arXiv.2603.05504",
+  "source_url": "https://arxiv.org/abs/2603.05504",
+  "source_html_url": "https://arxiv.org/html/2603.05504v3",
+  "source_pdf_url": "https://arxiv.org/pdf/2603.05504v3",
+  "source_project_url": "https://robo-pocket.github.io/",
+  "source_project_repository_url": "https://github.com/robo-pocket/robo-pocket.github.io",
+  "code_availability": "The verified repository contains the project website. A full implementation release was not verified.",
+  "google_scholar_url": "https://scholar.google.com/scholar?&q=robopocket-improve-robot-policies",
+  "tags": [
+    "robotics",
+    "robot-learning",
+    "imitation-learning",
+    "augmented-reality",
+    "data-collection"
+  ],
+  "display_tags": [
+    "Imitation Learning",
+    "Augmented Reality",
+    "Robot Data Collection"
+  ],
+  "domain": "robotics",
+  "subfields": [
+    "interactive-imitation-learning",
+    "visuomotor-manipulation",
+    "robot-data-collection"
+  ],
+  "taxonomy_primary": "robotics/brain",
+  "taxonomy_secondary": [
+    "robotics/arm"
+  ],
+  "contribution_type": "system",
+  "key_concepts": [
+    "robot-free-data-collection",
+    "AR-visual-foresight",
+    "proactive-intervention",
+    "interactive-imitation-learning",
+    "covariate-shift",
+    "asynchronous-finetuning",
+    "distributed-correction"
+  ],
+  "methodology": [
+    "visual-inertial-odometry",
+    "active-data-verification",
+    "remote-diffusion-policy-inference",
+    "fisheye-aware-ar-projection",
+    "asynchronous-online-finetuning",
+    "balanced-replay"
+  ],
+  "figures": [
+    {
+      "number": 2,
+      "src": "./fig-2.png",
+      "caption": "Figure 2: The hardware pairs a smartphone with a low-cost 3D-printed gripper modeled on the Robotiq 2F-85. A fisheye lens widens the view, and an external sensor measures the jaw opening. The iOS app checks tracking and kinematic feasibility, displays both recorded and predicted paths in AR, and synchronizes devices for two-handed demonstrations.",
+      "caption_ko": "Figure 2: 스마트폰을 Robotiq 2F-85와 같은 기구 구조를 갖춘 저가형 3D 프린팅 그리퍼에 장착한다. 어안 렌즈로 시야를 넓히고 외장 센서로 그리퍼 개방 폭을 측정한다. iOS 앱은 추적 품질과 기구학적 실행 가능성을 확인하고, 기록하거나 예측한 궤적을 AR에 표시하며, 양팔 시연을 위해 여러 장치를 동기화한다."
+    },
+    {
+      "number": 3,
+      "src": "./fig-3.png",
+      "caption": "Figure 3: On the left, AR previews help users spot out-of-distribution states and impending failures while collecting corrections. On the right, the data server streams corrections to a trainer that samples with the RLPD scheme [2] and sends updated weights to the inference server. The iPhone receives new predictions in under 150 ms, and the policy can be revised within minutes without running a robot.",
+      "caption_ko": "Figure 3: 왼쪽에서 사용자는 AR 미리보기로 분포 밖 상태와 실패 가능성을 찾아 교정 시연을 수집한다. 오른쪽에서 수집 데이터는 데이터 서버로 들어오고, 학습 서버가 RLPD 샘플링 [2]으로 온라인 미세조정한 가중치를 추론 서버로 보낸다. iPhone은 갱신된 예측을 150ms 이내에 받으므로 로봇을 가동하지 않고도 수분 안에 정책을 개선하는 과정을 반복할 수 있다."
+    },
+    {
+      "number": 4,
+      "src": "./fig-4.png",
+      "caption": "Figure 4: Virtual coins show the end effector’s predicted positions and orientations.",
+      "caption_ko": "Figure 4: 가상 동전의 위치와 방향으로 말단장치의 예측 자세를 나타낸다."
+    }
+  ],
+  "tables": [
+    {
+      "number": 1,
+      "src": "./tab-1.png",
+      "caption": "Table 1: DAgger baselines for block sorting, with 100 initial demonstrations, 50 corrections, and 20 evaluation runs for each policy.",
+      "caption_ko": "Table 1: 블록 분류에서 DAgger와 비교했다. 각 정책은 초기 시연 100개와 교정 시연 50개를 사용했으며, 로봇에서 20회씩 평가했다."
+    },
+    {
+      "number": 2,
+      "src": "./tab-2.png",
+      "caption": "Table 2: Normalized scores for corrections gathered in one scene or across four scenes. The multi-scene condition contributes 12 corrections per scene.",
+      "caption_ko": "Table 2: 한 장소에서 수집한 교정과 네 장소에 걸쳐 수집한 교정의 정규화 점수를 비교했다. 여러 장소에서 수집할 때는 장소마다 12개의 교정 시연을 기록했다."
+    }
+  ],
+  "cover_image": "./cover.webp",
+  "cover_thumb": "./cover-thumb.webp",
+  "cover_figure_number": 2,
+  "cover_caption": "Figure 2: The hardware pairs a smartphone with a low-cost 3D-printed gripper modeled on the Robotiq 2F-85. A fisheye lens widens the view, and an external sensor measures the jaw opening. The iOS app checks tracking and kinematic feasibility, displays both recorded and predicted paths in AR, and synchronizes devices for two-handed demonstrations.",
+  "thumb_source": "./fig-2.png",
+  "thumb_position": "left",
+  "reading_time_min": 5,
+  "newsletter_eligible": false,
+  "featured": false,
+  "terrys_memo": "",
+  "relations": [
+    {
+      "target": "2402-umi-universal-manipulation-interface",
+      "type": "extends",
+      "note": "Builds on UMI for handheld data and policy training, adding online policy predictions and correction via smartphone AR."
+    },
+    {
+      "target": "2303-diffusion-policy",
+      "type": "usesMethodIn",
+      "note": "Uses a CNN-based Diffusion Policy as the learned visuomotor controller in the experiments."
+    },
+    {
+      "target": "2505-dexumi",
+      "type": "sharesTopicWith",
+      "note": "Both collect robot learning data through handheld or wearable interfaces, with different approaches to embodiment and feedback."
+    }
+  ],
+  "ai_summary": {
+    "one_liner": "RoboPocket shows predicted manipulation trajectories in smartphone AR so people can collect targeted corrections and update a shared robot policy in minutes.",
+    "problem": "Offline handheld demonstrations can miss the states in which a learned policy fails, while on-robot DAgger requires physical execution during collection.",
+    "solution": "Use remote inference and an AR preview to find weak states, collect corrective demonstrations with a tracked handheld gripper, and repeatedly fine-tune with mixed replay.",
+    "key_result": "Up to 2× the data efficiency of offline scaling across four evaluated tasks. In block sorting, Instant PI scored 0.91 versus 0.88 for robot online DAgger and took 55.7 versus 91.5 seconds per correction.",
+    "limitations": [
+      "Kinematic previews and the parallel-jaw rig have limited coverage of contact dynamics and in-hand dexterity.",
+      "The states encountered during handheld correction can differ from the policy-induced distribution during robot execution.",
+      "Remote inference requires network access, and the handheld setup can cause fatigue."
+    ]
+  },
+  "research_gaps": [
+    {
+      "question": "How can an AR preview reveal force, friction and compliance failures before robot execution?",
+      "source": "author",
+      "relates_to": [
+        "contact-dynamics",
+        "tactile-visualization"
+      ]
+    },
+    {
+      "question": "How far does state coverage from human-guided correction diverge from actual robot rollouts?",
+      "source": "author",
+      "relates_to": [
+        "covariate-shift",
+        "interactive-imitation-learning"
+      ]
+    },
+    {
+      "question": "Do distributed corrections improve scores in holdout rooms that provide no corrective demonstrations?",
+      "source": "ai_analysis",
+      "relates_to": [
+        "distributed-correction",
+        "scene-generalization"
+      ]
+    }
+  ],
+  "future_directions": [
+    "Visualize force or tactile information alongside the predicted trajectory.",
+    "Move policy inference onto the handheld device and test lighter interfaces such as AR glasses.",
+    "Compare single- and multi-scene corrections at equal budgets on strictly held-out rooms."
+  ],
+  "next_reading": [
+    "2402-umi-universal-manipulation-interface",
+    "2303-diffusion-policy",
+    "2505-dexumi"
+  ]
+}

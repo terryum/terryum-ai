@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-18T09:35:32.747Z",
-  "total_posts": 93,
+  "generated_at": "2026-12-14T01:51:04.842Z",
+  "total_posts": 94,
   "posts": [
     {
       "post_number": 1,
@@ -7194,6 +7194,88 @@
       ],
       "visibility": "public",
       "allowed_groups": []
+    },
+    {
+      "post_number": 94,
+      "slug": "2603-robopocket",
+      "content_type": "papers",
+      "title_en": "RoboPocket: Correcting Robot Policies with Smartphone AR",
+      "title_ko": "RoboPocket: 스마트폰 AR로 로봇 정책을 교정하다",
+      "summary_ko": "RoboPocket은 로봇 정책이 다음에 움직일 경로를 스마트폰 AR로 보여준다. 사용자가 실패할 만한 상태를 찾아 교정 시연을 추가하면, 갱신된 정책을 수분 안에 확인할 수 있다.",
+      "summary_en": "RoboPocket shows where a robot policy would move next through smartphone AR. Users can correct likely failures and query the updated policy within minutes.",
+      "cover_image": "./cover.webp",
+      "cover_thumb": "./cover-thumb.webp",
+      "domain": "robotics",
+      "subfields": [
+        "interactive-imitation-learning",
+        "visuomotor-manipulation",
+        "robot-data-collection"
+      ],
+      "key_concepts": [
+        "robot-free-data-collection",
+        "AR-visual-foresight",
+        "proactive-intervention",
+        "interactive-imitation-learning",
+        "covariate-shift",
+        "asynchronous-finetuning",
+        "distributed-correction"
+      ],
+      "methodology": [
+        "visual-inertial-odometry",
+        "active-data-verification",
+        "remote-diffusion-policy-inference",
+        "fisheye-aware-ar-projection",
+        "asynchronous-online-finetuning",
+        "balanced-replay"
+      ],
+      "contribution_type": "system",
+      "tags": [
+        "robotics",
+        "robot-learning",
+        "imitation-learning",
+        "augmented-reality",
+        "data-collection"
+      ],
+      "source_author": "Junjie Fang, Wendi Chen, Han Xue, Fangyuan Zhou, Tian Le, Yi Wang, Yuting Zhang, Jun Lv, Chuan Wen, Cewu Lu",
+      "source_date": "2026-03-05",
+      "published_at": "2026-12-14T10:50:50+09:00",
+      "citation_count": null,
+      "ai_summary": {
+        "one_liner": "RoboPocket shows predicted manipulation trajectories in smartphone AR so people can collect targeted corrections and update a shared robot policy in minutes.",
+        "problem": "Offline handheld demonstrations can miss the states in which a learned policy fails, while on-robot DAgger requires physical execution during collection.",
+        "solution": "Use remote inference and an AR preview to find weak states, collect corrective demonstrations with a tracked handheld gripper, and repeatedly fine-tune with mixed replay.",
+        "key_result": "Up to 2× the data efficiency of offline scaling across four evaluated tasks. In block sorting, Instant PI scored 0.91 versus 0.88 for robot online DAgger and took 55.7 versus 91.5 seconds per correction.",
+        "limitations": [
+          "Kinematic previews and the parallel-jaw rig have limited coverage of contact dynamics and in-hand dexterity.",
+          "The states encountered during handheld correction can differ from the policy-induced distribution during robot execution.",
+          "Remote inference requires network access, and the handheld setup can cause fatigue."
+        ]
+      },
+      "relations": [
+        {
+          "target": "2402-umi-universal-manipulation-interface",
+          "type": "extends",
+          "note": "Builds on UMI for handheld data and policy training, adding online policy predictions and correction via smartphone AR."
+        },
+        {
+          "target": "2303-diffusion-policy",
+          "type": "usesMethodIn",
+          "note": "Uses a CNN-based Diffusion Policy as the learned visuomotor controller in the experiments."
+        },
+        {
+          "target": "2505-dexumi",
+          "type": "sharesTopicWith",
+          "note": "Both collect robot learning data through handheld or wearable interfaces, with different approaches to embodiment and feedback."
+        }
+      ],
+      "idea_status": null,
+      "related_posts": null,
+      "taxonomy_primary": "robotics/brain",
+      "taxonomy_secondary": [
+        "robotics/arm"
+      ],
+      "visibility": "public",
+      "allowed_groups": []
     }
   ],
   "knowledge_graph": {
@@ -8479,6 +8561,31 @@
         "type": "sharesTopicWith"
       },
       {
+        "from": "2505-contact-trust-region",
+        "to": "2206-global-planning-contact",
+        "type": "extends"
+      },
+      {
+        "from": "2505-contact-trust-region",
+        "to": "2303-diffusion-policy",
+        "type": "sharesGoalWith"
+      },
+      {
+        "from": "2603-robopocket",
+        "to": "2402-umi-universal-manipulation-interface",
+        "type": "extends"
+      },
+      {
+        "from": "2603-robopocket",
+        "to": "2303-diffusion-policy",
+        "type": "usesMethodIn"
+      },
+      {
+        "from": "2603-robopocket",
+        "to": "2505-dexumi",
+        "type": "sharesTopicWith"
+      },
+      {
         "from": "2201-mano-hand-model",
         "to": "2407-stretchable-glove-hand-pose",
         "type": "related"
@@ -8727,16 +8834,6 @@
         "from": "2604-harnessing-claude-intelligence",
         "to": "2502-ai-co-scientist",
         "type": "related"
-      },
-      {
-        "from": "2505-contact-trust-region",
-        "to": "2206-global-planning-contact",
-        "type": "extends"
-      },
-      {
-        "from": "2505-contact-trust-region",
-        "to": "2303-diffusion-policy",
-        "type": "sharesGoalWith"
       }
     ],
     "clusters": [
@@ -8874,7 +8971,8 @@
           35,
           69,
           84,
-          91
+          91,
+          94
         ],
         "core_concepts": [
           "zero-shot-generalization",
@@ -10956,10 +11054,31 @@
     ],
     "grasp-synthesis": [
       93
+    ],
+    "robot-free-data-collection": [
+      94
+    ],
+    "AR-visual-foresight": [
+      94
+    ],
+    "proactive-intervention": [
+      94
+    ],
+    "interactive-imitation-learning": [
+      94
+    ],
+    "covariate-shift": [
+      94
+    ],
+    "asynchronous-finetuning": [
+      94
+    ],
+    "distributed-correction": [
+      94
     ]
   },
   "domain_stats": {
-    "robotics": 52,
+    "robotics": 53,
     "ml": 3,
     "ai": 7,
     "philosophy": 2,
@@ -10984,7 +11103,7 @@
   },
   "taxonomy_stats": {
     "robotics/brain/vla": 13,
-    "robotics/arm:secondary": 19,
+    "robotics/arm:secondary": 20,
     "robotics/arm/force-control": 2,
     "robotics/hand/tactile": 10,
     "robotics/arm/exoskeleton": 3,
@@ -10993,7 +11112,7 @@
     "ai/agent": 9,
     "robotics/hand/dexterous:secondary": 12,
     "robotics/arm/exoskeleton:secondary": 1,
-    "robotics/brain": 29,
+    "robotics/brain": 30,
     "ai/llm:secondary": 7,
     "ai/society": 6,
     "ai/agents:secondary": 3,
@@ -11055,7 +11174,7 @@
     "startup/career:secondary": 1,
     "ai-organization/work:secondary": 1,
     "robotics/arm": 5,
-    "robotics": 51,
+    "robotics": 52,
     "ai": 20,
     "biology": 2
   }
