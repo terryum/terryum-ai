@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29T06:49:52.902Z",
-  "total_posts": 96,
+  "generated_at": "2026-12-29T07:01:51.972Z",
+  "total_posts": 97,
   "posts": [
     {
       "post_number": 1,
@@ -7440,6 +7440,88 @@
       ],
       "visibility": "public",
       "allowed_groups": []
+    },
+    {
+      "post_number": 97,
+      "slug": "2611-envisioning-agentic-robotics",
+      "content_type": "papers",
+      "title_en": "Envisioning Agentic Robotics: What Can We Entrust to a Robot?",
+      "title_ko": "에이전틱 로보틱스 전망: 로봇에 어떤 일을 맡길 수 있는가",
+      "summary_ko": "Grid Robotics는 로봇이 관찰하고 행동하고 결과를 확인하며 어디까지 책임질 수 있는지 묻는다. 참조 아키텍처와 평가 체계를 통해 변화하는 물리 환경에서 믿고 맡길 수 있는 일을 정의한다.",
+      "summary_en": "Grid Robotics defines an agentic robot by the responsibility it can carry through observation, action and verification. Its roadmap connects a reference architecture to tests for dependable work in a changing physical world.",
+      "cover_image": "./cover.webp",
+      "cover_thumb": "./cover-thumb.webp",
+      "domain": "robotics",
+      "subfields": [
+        "agentic-robotics",
+        "embodied-ai"
+      ],
+      "key_concepts": [
+        "agentic-robotics",
+        "embodied-system-2",
+        "embodied-harness",
+        "runtime-verification",
+        "continuous-time-evaluation",
+        "persistent-memory",
+        "cross-embodiment",
+        "delegable-work",
+        "real-time-event-monitor"
+      ],
+      "methodology": [
+        "position-paper",
+        "reference-architecture",
+        "benchmark-synthesis",
+        "evaluation-framework",
+        "research-roadmap"
+      ],
+      "contribution_type": "survey",
+      "tags": [
+        "Papers",
+        "Robotics",
+        "Agentic Robotics",
+        "Embodied AI",
+        "Evaluation"
+      ],
+      "source_author": "Grid Robotics",
+      "source_date": "2026-11-13",
+      "published_at": "2026-12-29T16:01:50+09:00",
+      "citation_count": null,
+      "ai_summary": {
+        "one_liner": "Grid Robotics proposes evaluating how much physical responsibility a robot can sustain, using a foundation model and embodied harness as the decision-making layer.",
+        "problem": "Agentic robotics studies mix model and system effects, use inconsistent action and time budgets, and rarely establish sustained responsibility in changing physical environments.",
+        "solution": "Define an event-driven Embodied S2 alongside skill and body-control layers, separate model diagnostics from continuous-time closed-loop evaluation, and grade delegation by scope of responsibility.",
+        "key_result": "The review provides a nine-dimension evaluation framework and a four-level roadmap from primitives through tasks and workflows to standing roles.",
+        "limitations": [
+          "The evidence base is a position-paper synthesis across heterogeneous protocols.",
+          "Existing benchmarks mostly cover individual episodes or constrained environments.",
+          "The roadmap does not give calibrated pass thresholds for role-level delegation."
+        ]
+      },
+      "relations": [
+        {
+          "target": "2609-astra-llm-as-robot-policy",
+          "type": "cites",
+          "note": "Cited as evidence for direct Astra control on RoboDojo and to illustrate protocol dependence."
+        },
+        {
+          "target": "2606-enpire-robot-policy-self-improvement",
+          "type": "cites",
+          "note": "Cited in the review of real-world physical experience and agentic policy improvement."
+        },
+        {
+          "target": "2603-capx-coding-agents-manipulation",
+          "type": "sharesTopicWith",
+          "note": "Both examine how general-purpose agents can organize manipulation, verify outcomes and use test-time computation."
+        }
+      ],
+      "idea_status": null,
+      "related_posts": null,
+      "taxonomy_primary": "robotics/brain",
+      "taxonomy_secondary": [
+        "ai/agent"
+      ],
+      "visibility": "public",
+      "allowed_groups": []
     }
   ],
   "knowledge_graph": {
@@ -9028,6 +9110,21 @@
         "from": "2611-dynamimic",
         "to": "2509-omniretarget-interaction-preserving-retargeting",
         "type": "sharesTopicWith"
+      },
+      {
+        "from": "2611-envisioning-agentic-robotics",
+        "to": "2609-astra-llm-as-robot-policy",
+        "type": "cites"
+      },
+      {
+        "from": "2611-envisioning-agentic-robotics",
+        "to": "2606-enpire-robot-policy-self-improvement",
+        "type": "cites"
+      },
+      {
+        "from": "2611-envisioning-agentic-robotics",
+        "to": "2603-capx-coding-agents-manipulation",
+        "type": "sharesTopicWith"
       }
     ],
     "clusters": [
@@ -9166,7 +9263,8 @@
           69,
           84,
           91,
-          94
+          94,
+          97
         ],
         "core_concepts": [
           "zero-shot-generalization",
@@ -9392,6 +9490,21 @@
         "taxonomy_nodes": []
       },
       {
+        "id": "concept-cross-embodiment",
+        "label": "cross-embodiment",
+        "post_numbers": [
+          15,
+          23,
+          38,
+          56,
+          97
+        ],
+        "core_concepts": [
+          "cross-embodiment"
+        ],
+        "taxonomy_nodes": []
+      },
+      {
         "id": "concept-human-to-robot-transfer",
         "label": "human-to-robot-transfer",
         "post_numbers": [
@@ -9443,7 +9556,8 @@
       84,
       88,
       91,
-      93
+      93,
+      97
     ],
     "outlier_papers": [
       73,
@@ -9744,7 +9858,8 @@
       15,
       23,
       38,
-      56
+      56,
+      97
     ],
     "MANO-UV-mapping": [
       16
@@ -11316,10 +11431,34 @@
     ],
     "LAFAN1": [
       96
+    ],
+    "agentic-robotics": [
+      97
+    ],
+    "embodied-system-2": [
+      97
+    ],
+    "embodied-harness": [
+      97
+    ],
+    "runtime-verification": [
+      97
+    ],
+    "continuous-time-evaluation": [
+      97
+    ],
+    "persistent-memory": [
+      97
+    ],
+    "delegable-work": [
+      97
+    ],
+    "real-time-event-monitor": [
+      97
     ]
   },
   "domain_stats": {
-    "robotics": 55,
+    "robotics": 56,
     "ml": 3,
     "ai": 7,
     "philosophy": 2,
@@ -11353,7 +11492,7 @@
     "ai/agent": 9,
     "robotics/hand/dexterous:secondary": 12,
     "robotics/arm/exoskeleton:secondary": 1,
-    "robotics/brain": 32,
+    "robotics/brain": 33,
     "ai/llm:secondary": 7,
     "ai/society": 6,
     "ai/agents:secondary": 3,
@@ -11415,8 +11554,9 @@
     "startup/career:secondary": 1,
     "ai-organization/work:secondary": 1,
     "robotics/whole-body:secondary": 1,
+    "ai/agent:secondary": 1,
     "robotics/arm": 5,
-    "robotics": 54,
+    "robotics": 55,
     "ai": 20,
     "biology": 2
   }

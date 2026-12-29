@@ -1,0 +1,232 @@
+{
+  "post_id": "2611-envisioning-agentic-robotics",
+  "slug": "2611-envisioning-agentic-robotics",
+  "post_number": 97,
+  "published_at": "2026-12-29T16:01:50+09:00",
+  "updated_at": "2026-12-29T16:01:50+09:00",
+  "status": "published",
+  "content_type": "papers",
+  "visibility": "public",
+  "node_type": "paper",
+  "tags": [
+    "Papers",
+    "Robotics",
+    "Agentic Robotics",
+    "Embodied AI",
+    "Evaluation"
+  ],
+  "display_tags": [
+    "Agentic Robotics",
+    "Embodied Harness",
+    "Evaluation"
+  ],
+  "cover_image": "./cover.webp",
+  "cover_thumb": "./cover-thumb.webp",
+  "cover_caption": "Figure 1. A household breakfast example illustrates four levels of responsibility, from picking up a cup to managing breakfast on an ongoing basis.",
+  "cover_figure_number": 1,
+  "thumb_source": "./fig-1.png",
+  "thumb_position": "left",
+  "reading_time_min": 6,
+  "source_date": "2026-11-13",
+  "source_url": "https://arxiv.org/abs/2611.18359",
+  "source_title": "Envisioning Agentic Robotics: A New Era of Robotic Systems",
+  "source_author": "Grid Robotics",
+  "source_type": "arXiv",
+  "source_authors_full": [
+    {
+      "name": "Qingfeng Lan",
+      "affiliation": "Grid Robotics"
+    },
+    {
+      "name": "Duo Li",
+      "affiliation": "Grid Robotics"
+    },
+    {
+      "name": "Siyao Li",
+      "affiliation": "Grid Robotics"
+    },
+    {
+      "name": "Yiheng Lyu",
+      "affiliation": "Grid Robotics"
+    },
+    {
+      "name": "Shijian Lu",
+      "affiliation": "Grid Robotics"
+    },
+    {
+      "name": "Zhenghao Qi",
+      "affiliation": "Grid Robotics"
+    },
+    {
+      "name": "Shizun Wang",
+      "affiliation": "Grid Robotics"
+    },
+    {
+      "name": "Xinchao Wang",
+      "affiliation": "Grid Robotics"
+    },
+    {
+      "name": "Ming Yang",
+      "affiliation": "Grid Robotics"
+    },
+    {
+      "name": "Zhiqin Yang",
+      "affiliation": "Grid Robotics"
+    },
+    {
+      "name": "Zuhao Yang",
+      "affiliation": "Grid Robotics"
+    },
+    {
+      "name": "Tao Yu",
+      "affiliation": "Grid Robotics"
+    }
+  ],
+  "source_project_url": "https://grid-robotics-official.github.io/agentic-robotics-roadmap/",
+  "google_scholar_url": "https://scholar.google.com/citations?user=jKD9jpoAAAAJ",
+  "arxiv_id": "2611.18359",
+  "doi": "10.48550/arXiv.2611.18359",
+  "figures": [
+    {
+      "number": 1,
+      "src": "./fig-1.png",
+      "caption": "Figure 1. A household breakfast example illustrates four levels of responsibility, from picking up a cup to managing breakfast on an ongoing basis.",
+      "caption_ko": "그림 1. 가정의 아침 식사 사례로 컵 집기부터 매일 아침 식사를 챙기는 역할까지 책임이 넓어지는 네 단계를 설명한다."
+    },
+    {
+      "number": 3,
+      "src": "./fig-3.png",
+      "caption": "Figure 3. The reference architecture puts a foundation model and a harness in System 2. System 1 supplies callable skills, System 0 controls the body, and a separate high-rate monitor routes urgent events.",
+      "caption_ko": "그림 3. 참조 아키텍처에서 System 2는 파운데이션 모델과 하네스로 구성된다. System 1은 호출할 수 있는 스킬을 제공하고, System 0은 몸체를 제어한다. 별도의 실시간 모니터가 긴급 이벤트를 전달한다."
+    },
+    {
+      "number": 12,
+      "src": "./fig-12.png",
+      "caption": "Figure 12. The proposed hierarchy measures how much responsibility a robot can carry. The four levels build on one another, and the durations are examples.",
+      "caption_ko": "그림 12. 제안한 단계는 로봇에 맡길 수 있는 책임의 범위를 기준으로 삼는다. 네 단계는 아래 단계의 역량을 포함하며, 그림의 시간은 예시다."
+    }
+  ],
+  "tables": [
+    {
+      "number": 1,
+      "src": "./tab-1.png",
+      "caption": "Table 1. Five core harness responsibilities and three extensions, with the runtime problem addressed by each component.",
+      "caption_ko": "표 1. 하네스의 핵심 기능 다섯 가지와 확장 기능 세 가지가 각각 어떤 실행 문제를 다루는지 정리한다."
+    },
+    {
+      "number": 9,
+      "src": "./tab-9.png",
+      "caption": "Table 9. The surveyed benchmarks grouped by the space they cover and the duration or continuity of their evaluations.",
+      "caption_ko": "표 9. 논문에서 검토한 벤치마크의 평가 공간과 지속 시간 또는 연속성을 정리한다."
+    }
+  ],
+  "domain": "robotics",
+  "subfields": [
+    "agentic-robotics",
+    "embodied-ai"
+  ],
+  "taxonomy_primary": "robotics/brain",
+  "taxonomy_secondary": [
+    "ai/agent"
+  ],
+  "contribution_type": "survey",
+  "key_concepts": [
+    "agentic-robotics",
+    "embodied-system-2",
+    "embodied-harness",
+    "runtime-verification",
+    "continuous-time-evaluation",
+    "persistent-memory",
+    "cross-embodiment",
+    "delegable-work",
+    "real-time-event-monitor"
+  ],
+  "methodology": [
+    "position-paper",
+    "reference-architecture",
+    "benchmark-synthesis",
+    "evaluation-framework",
+    "research-roadmap"
+  ],
+  "ai_summary": {
+    "one_liner": "Grid Robotics proposes evaluating how much physical responsibility a robot can sustain, using a foundation model and embodied harness as the decision-making layer.",
+    "problem": "Agentic robotics studies mix model and system effects, use inconsistent action and time budgets, and rarely establish sustained responsibility in changing physical environments.",
+    "solution": "Define an event-driven Embodied S2 alongside skill and body-control layers, separate model diagnostics from continuous-time closed-loop evaluation, and grade delegation by scope of responsibility.",
+    "key_result": "The review provides a nine-dimension evaluation framework and a four-level roadmap from primitives through tasks and workflows to standing roles.",
+    "limitations": [
+      "The evidence base is a position-paper synthesis across heterogeneous protocols.",
+      "Existing benchmarks mostly cover individual episodes or constrained environments.",
+      "The roadmap does not give calibrated pass thresholds for role-level delegation."
+    ]
+  },
+  "relations": [
+    {
+      "target": "2609-astra-llm-as-robot-policy",
+      "type": "cites",
+      "note": "Cited as evidence for direct Astra control on RoboDojo and to illustrate protocol dependence."
+    },
+    {
+      "target": "2606-enpire-robot-policy-self-improvement",
+      "type": "cites",
+      "note": "Cited in the review of real-world physical experience and agentic policy improvement."
+    },
+    {
+      "target": "2603-capx-coding-agents-manipulation",
+      "type": "sharesTopicWith",
+      "note": "Both examine how general-purpose agents can organize manipulation, verify outcomes and use test-time computation."
+    }
+  ],
+  "research_gaps": [
+    {
+      "question": "How should a benchmark verify responsibility across several tasks, locations and days?",
+      "source": "author",
+      "relates_to": [
+        "delegable-work",
+        "benchmark-coverage"
+      ]
+    },
+    {
+      "question": "Which continuous-time observations and intervention budgets make closed-loop results comparable?",
+      "source": "author",
+      "relates_to": [
+        "continuous-time-evaluation",
+        "runtime-verification"
+      ]
+    },
+    {
+      "question": "How can operators verify complex outcomes when the robot has only partial or stale observations?",
+      "source": "author",
+      "relates_to": [
+        "partial-observability",
+        "runtime-verification"
+      ]
+    },
+    {
+      "question": "Can a robot adapt across embodiments and preserve competence while learning from sparse physical experience?",
+      "source": "author",
+      "relates_to": [
+        "cross-embodiment",
+        "continual-learning"
+      ]
+    },
+    {
+      "question": "Which predeclared reliability and intervention thresholds distinguish workflow-level from role-level delegation?",
+      "source": "ai_analysis",
+      "relates_to": [
+        "delegable-work",
+        "evaluation-protocol"
+      ]
+    }
+  ],
+  "future_directions": [
+    "Measure reasoning under real physical deadlines and asynchronous interruptions.",
+    "Test persistent memory and outcome verification across tasks and spaces without resets.",
+    "Adapt skills and interfaces efficiently across environments and bodies.",
+    "Use verified physical experience for continual improvement and test for capability regressions."
+  ],
+  "next_reading": [
+    "2609-astra-llm-as-robot-policy",
+    "2603-capx-coding-agents-manipulation",
+    "2606-enpire-robot-policy-self-improvement"
+  ]
+}
