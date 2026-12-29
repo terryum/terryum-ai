@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T07:01:51.972Z",
+  "generated_at": "2026-12-29T07:05:16.083Z",
   "total_posts": 97,
   "posts": [
     {
@@ -7465,7 +7465,8 @@
         "persistent-memory",
         "cross-embodiment",
         "delegable-work",
-        "real-time-event-monitor"
+        "real-time-event-monitor",
+        "execution-contracts"
       ],
       "methodology": [
         "position-paper",
@@ -7490,7 +7491,7 @@
         "one_liner": "Grid Robotics proposes evaluating how much physical responsibility a robot can sustain, using a foundation model and embodied harness as the decision-making layer.",
         "problem": "Agentic robotics studies mix model and system effects, use inconsistent action and time budgets, and rarely establish sustained responsibility in changing physical environments.",
         "solution": "Define an event-driven Embodied S2 alongside skill and body-control layers, separate model diagnostics from continuous-time closed-loop evaluation, and grade delegation by scope of responsibility.",
-        "key_result": "The review provides a nine-dimension evaluation framework and a four-level roadmap from primitives through tasks and workflows to standing roles.",
+        "key_result": "The v3 review lays out 53 evaluation sub-dimensions, 29 specific to or strongly dependent on embodiment, and a four-level roadmap from primitives to standing roles.",
         "limitations": [
           "The evidence base is a position-paper synthesis across heterogeneous protocols.",
           "Existing benchmarks mostly cover individual episodes or constrained environments.",
@@ -11454,6 +11455,9 @@
       97
     ],
     "real-time-event-monitor": [
+      97
+    ],
+    "execution-contracts": [
       97
     ]
   },

@@ -3,7 +3,7 @@
   "slug": "2611-envisioning-agentic-robotics",
   "post_number": 97,
   "published_at": "2026-12-29T16:01:50+09:00",
-  "updated_at": "2026-12-29T16:01:50+09:00",
+  "updated_at": "2026-12-29T16:05:15+09:00",
   "status": "published",
   "content_type": "papers",
   "visibility": "public",
@@ -101,7 +101,7 @@
     },
     {
       "number": 12,
-      "src": "./fig-12.png",
+      "src": "./fig-12-v3.png",
       "caption": "Figure 12. The proposed hierarchy measures how much responsibility a robot can carry. The four levels build on one another, and the durations are examples.",
       "caption_ko": "그림 12. 제안한 단계는 로봇에 맡길 수 있는 책임의 범위를 기준으로 삼는다. 네 단계는 아래 단계의 역량을 포함하며, 그림의 시간은 예시다."
     }
@@ -115,7 +115,7 @@
     },
     {
       "number": 9,
-      "src": "./tab-9.png",
+      "src": "./tab-9-v3.png",
       "caption": "Table 9. The surveyed benchmarks grouped by the space they cover and the duration or continuity of their evaluations.",
       "caption_ko": "표 9. 논문에서 검토한 벤치마크의 평가 공간과 지속 시간 또는 연속성을 정리한다."
     }
@@ -139,7 +139,8 @@
     "persistent-memory",
     "cross-embodiment",
     "delegable-work",
-    "real-time-event-monitor"
+    "real-time-event-monitor",
+    "execution-contracts"
   ],
   "methodology": [
     "position-paper",
@@ -152,7 +153,7 @@
     "one_liner": "Grid Robotics proposes evaluating how much physical responsibility a robot can sustain, using a foundation model and embodied harness as the decision-making layer.",
     "problem": "Agentic robotics studies mix model and system effects, use inconsistent action and time budgets, and rarely establish sustained responsibility in changing physical environments.",
     "solution": "Define an event-driven Embodied S2 alongside skill and body-control layers, separate model diagnostics from continuous-time closed-loop evaluation, and grade delegation by scope of responsibility.",
-    "key_result": "The review provides a nine-dimension evaluation framework and a four-level roadmap from primitives through tasks and workflows to standing roles.",
+    "key_result": "The v3 review lays out 53 evaluation sub-dimensions, 29 specific to or strongly dependent on embodiment, and a four-level roadmap from primitives to standing roles.",
     "limitations": [
       "The evidence base is a position-paper synthesis across heterogeneous protocols.",
       "Existing benchmarks mostly cover individual episodes or constrained environments.",
@@ -194,7 +195,7 @@
       ]
     },
     {
-      "question": "How can operators verify complex outcomes when the robot has only partial or stale observations?",
+      "question": "How can an independent verifier establish complex physical outcomes from partial or stale observations and reject ambiguous evidence?",
       "source": "author",
       "relates_to": [
         "partial-observability",
@@ -220,7 +221,7 @@
   ],
   "future_directions": [
     "Measure reasoning under real physical deadlines and asynchronous interruptions.",
-    "Test persistent memory and outcome verification across tasks and spaces without resets.",
+    "Test persistent memory and independent outcome verification across tasks and spaces, with execution contracts that preserve the evidence behind completion judgments.",
     "Adapt skills and interfaces efficiently across environments and bodies.",
     "Use verified physical experience for continual improvement and test for capability regressions."
   ],
@@ -228,5 +229,8 @@
     "2609-astra-llm-as-robot-policy",
     "2603-capx-coding-agents-manipulation",
     "2606-enpire-robot-policy-self-improvement"
-  ]
+  ],
+  "source_version": "v3",
+  "source_revision_date": "2026-12-06",
+  "source_full_text_url": "https://arxiv.org/html/2611.18359v3"
 }

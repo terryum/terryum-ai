@@ -51,15 +51,17 @@ Agentic robots combine general-purpose reasoning with tools, skills and controll
 
 ### Decision authority and time
 
-The authors classify a component as S2 by whether it controls task-level decisions using feedback. They distinguish that responsibility from latent guidance that a lower-level policy consumes. S2 reacts to new goals and events on demand. The other layers run on the timescales appropriate to their work.
+The paper asks for observable evidence of two decisions. S2 chooses how to proceed, such as calling a skill or replanning, and judges from physical evidence whether the previous step achieved its goal. An output interface or a controlled component replacement can expose each decision. S2 reacts to goals and events on demand, while skills and body control run on their own timescales.
 
 ### Model and harness
 
-For model-level assessment, hold the harness and protocol fixed when changing models. For harness assessment, fix the model and vary context, memory, tools or verification. The proposed evaluation covers knowledge, understanding, reasoning, tool use, memory, cross-embodiment, safety, efficiency and user intent. A whole-system test then asks whether the robot actually delivers a verified outcome over time.
+For model-level assessment, hold the harness and protocol fixed when changing models. For harness assessment, fix the model and vary context, memory, tools or verification. The framework separates eight abilities from resource cost and expands these nine dimensions into 53 sub-dimensions, including 29 tied to embodiment. Fulfilling the user’s intent is the end-to-end outcome. A model-level test can ask whether an action target is physically feasible and goal-consistent under specified conditions. A system-level test measures how the decision holds up during live execution, with the harness, controller and latency in the loop.
 
 <Figure src="./tab-1.png" caption={"Table 1. Five core harness responsibilities and three extensions, with the runtime problem addressed by each component."} number={1} />
 
 ### Physical evidence
+
+The harness records when and in which frame the robot observed a fact, what a skill promises under stated preconditions, what happened on each attempt, and which evidence supports the verifier’s decision.
 
 A successful call only confirms that a tool ran. In a physical task, an object may still be misplaced, a scene observation may be stale, or the user may update the goal while the robot is moving. The authors advocate predeclared acceptance criteria and records of observations, intervention, recovery, latency and cost alongside task completion.
 
@@ -69,7 +71,7 @@ A successful call only confirms that a tool ran. In a physical task, an object m
 
 RoboDojo measures manipulation in a workcell. RoboCasa365 covers kitchen scenes, and R2R covers building-scale navigation. Longer memory tests such as MessyMem span several consecutive tasks. Many benchmarks still evaluate individual episodes. The authors recommend disclosing tools, demonstrations, observation access, action budgets and whether the environment runs during model deliberation. Their RoboDojo example shows why the same model name can appear beside very different reported scores.
 
-<Figure src="./tab-9.png" caption={"Table 9. The surveyed benchmarks grouped by the space they cover and the duration or continuity of their evaluations."} number={9} />
+<Figure src="./tab-9-v3.png" caption={"Table 9. The surveyed benchmarks grouped by the space they cover and the duration or continuity of their evaluations."} number={9} />
 
 ## Open problems and next directions
 
@@ -78,7 +80,7 @@ RoboDojo measures manipulation in a workcell. RoboCasa365 covers kitchen scenes,
 - **Adaptation.** Give the system a description of a new body and environment, then measure how much new data and human setup it needs.
 - **Learning from physical experience.** Use verified executions and failures as feedback, with checks for regressions and a way to recover from unsafe changes.
 
-<Figure src="./fig-12.png" caption={"Figure 12. The proposed hierarchy measures how much responsibility a robot can carry. The four levels build on one another, and the durations are examples."} number={12} />
+<Figure src="./fig-12-v3.png" caption={"Figure 12. The proposed hierarchy measures how much responsibility a robot can carry. The four levels build on one another, and the durations are examples."} number={12} />
 
 ## Contributions and limitations
 
@@ -87,4 +89,4 @@ RoboDojo measures manipulation in a workcell. RoboCasa365 covers kitchen scenes,
 - **Author-noted limits.** Benchmarks rarely test prolonged responsibility across several places, and published systems differ in intervention, budgets and timing. The reviewed evidence is strongest for individual tasks, with early workflow examples.
 - 🤖 **Evaluation gap.** Predeclared reliability and intervention thresholds would make the proposed boundary between workflow and role measurable across deployments.
 
-[Paper text, arXiv v1](https://arxiv.org/html/2611.18359v1) · [Project and roadmap](https://grid-robotics-official.github.io/agentic-robotics-roadmap/) · [Figures and tables adapted from Grid Robotics, CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+[Paper text, arXiv v3](https://arxiv.org/html/2611.18359v3) · [Project and roadmap](https://grid-robotics-official.github.io/agentic-robotics-roadmap/) · [Figures and tables adapted from Grid Robotics, CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
