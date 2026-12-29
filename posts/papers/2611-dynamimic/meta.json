@@ -1,0 +1,210 @@
+{
+  "post_id": "2611-dynamimic",
+  "slug": "2611-dynamimic",
+  "post_number": 96,
+  "published_at": "2026-12-29T15:48:12+09:00",
+  "updated_at": "2026-12-29T15:48:12+09:00",
+  "status": "published",
+  "content_type": "papers",
+  "visibility": "public",
+  "node_type": "paper",
+  "domain": "robotics",
+  "tags": [
+    "Papers",
+    "Robotics",
+    "Humanoid",
+    "World Models",
+    "Reinforcement Learning"
+  ],
+  "display_tags": [
+    "Humanoid",
+    "Contact Dynamics",
+    "World Model"
+  ],
+  "cover_image": "./cover.webp",
+  "cover_thumb": "./cover-thumb.webp",
+  "cover_caption": "Figure 1. A physical AgiBot A3 gets up from the floor, performs a cartwheel, and vaults over a box. Each row shows one maneuver in time order.",
+  "cover_figure_number": 1,
+  "thumb_source": "./fig-1.png",
+  "thumb_position": "centre",
+  "reading_time_min": 5,
+  "source_date": "2026-11-24",
+  "source_url": "https://arxiv.org/abs/2611.32944",
+  "source_title": "DynaMimic: A Physics-Informed World Model for Humanoid Motion Tracking",
+  "source_author": "Chaoyue Xing, Linyi Huang, Yiting He et al.",
+  "source_type": "arXiv",
+  "source_authors_full": [
+    {
+      "name": "Chaoyue Xing",
+      "affiliation": "The Australian National University; AgiBot"
+    },
+    {
+      "name": "Linyi Huang",
+      "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)"
+    },
+    {
+      "name": "Yiting He",
+      "affiliation": "AgiBot; The Hong Kong University of Science and Technology (Guangzhou)"
+    },
+    {
+      "name": "Yixuan Yin",
+      "affiliation": "AgiBot; Beijing Institute of Technology"
+    },
+    {
+      "name": "Siqi Hou",
+      "affiliation": "The Australian National University"
+    },
+    {
+      "name": "Yi Zhang",
+      "affiliation": "AgiBot"
+    },
+    {
+      "name": "Liyuan Pan",
+      "affiliation": "Beijing Institute of Technology"
+    },
+    {
+      "name": "Miaomiao Liu",
+      "affiliation": "The Australian National University"
+    },
+    {
+      "name": "Daqi Liu",
+      "affiliation": "AgiBot"
+    }
+  ],
+  "source_project_url": "https://xccyue.github.io/DynaMimic-site/",
+  "source_code_url": "https://github.com/AgibotTech/Dynamimic",
+  "google_scholar_url": "https://scholar.google.com/scholar?&q=dynamimic-a-physics-informed",
+  "arxiv_id": "2611.32944",
+  "doi": "10.48550/arXiv.2611.32944",
+  "bibtex_key": "xing2026dynamimic",
+  "figures": [
+    {
+      "number": 1,
+      "src": "./fig-1.png",
+      "caption": "Figure 1. A physical AgiBot A3 gets up from the floor, performs a cartwheel, and vaults over a box. Each row shows one maneuver in time order.",
+      "caption_ko": "그림 1. 실제 AgiBot A3가 바닥에서 일어나고, 옆돌기를 하고, 상자를 뛰어넘는다. 각 행은 동작 하나를 시간 순서대로 보여준다."
+    },
+    {
+      "number": 2,
+      "src": "./fig-2.png",
+      "caption": "Figure 2. DynaMimic predicts link-level contact wrenches and a generalized residual. An integrator combines these with modeled actuator and passive forces. Simulator replay supervises the model, and the policy receives gradients through the model during imagined rollouts. Terrain enters the two networks through separate encoders.",
+      "caption_ko": "그림 2. DynaMimic은 링크별 접촉 힘·모멘트와 일반화 잔차력을 예측한다. 적분기는 예측값에 모델링한 구동력과 수동력을 더해 다음 상태를 구한다. 시뮬레이터에서 기록한 데이터로 월드 모델을 학습하며, 예측 궤적에서는 월드 모델을 거쳐 정책의 기울기를 구한다. 두 신경망은 별도 인코더로 지형 정보를 처리한다."
+    },
+    {
+      "number": 4,
+      "src": "./fig-4.png",
+      "caption": "Figure 4. In simulation, DynaMimic finishes a ten-second floor-recovery segment where SuperMimic stops at 2.22 seconds. In the box-vault example, DynaMimic more closely reproduces the reference hand placement and sideways leg swing.",
+      "caption_ko": "그림 4. 시뮬레이션에서 DynaMimic은 바닥에서 일어나는 10초 구간을 완주했고, SuperMimic은 2.22초에 종료됐다. 상자 넘기에서는 DynaMimic이 참조 동작의 손 짚기와 옆으로 다리를 휘두르는 동작을 더 가깝게 재현했다."
+    }
+  ],
+  "tables": [
+    {
+      "number": 1,
+      "src": "./tab-1.png",
+      "caption": "Table 1: Motion tracking on LAFAN1.",
+      "caption_ko": "표 1. LAFAN1 동작 추적 결과."
+    },
+    {
+      "number": 3,
+      "src": "./tab-3.png",
+      "caption": "Table 3: Terrain-aware motion tracking on A3 Parkour.",
+      "caption_ko": "표 3. A3 Parkour에서 지형 정보를 사용한 동작 추적 결과."
+    },
+    {
+      "number": 5,
+      "src": "./tab-5.png",
+      "caption": "Table 5: Ablation study on LAFAN1.",
+      "caption_ko": "표 5. LAFAN1에서 구성 요소를 제거한 비교 실험."
+    }
+  ],
+  "subfields": [
+    "humanoid-robotics",
+    "reinforcement-learning"
+  ],
+  "taxonomy_primary": "robotics/brain/rl-policy",
+  "taxonomy_secondary": [
+    "robotics/body/humanoid"
+  ],
+  "contribution_type": "method-and-system",
+  "key_concepts": [
+    "differentiable-world-model",
+    "contact-wrench",
+    "forward-dynamics",
+    "motion-tracking",
+    "terrain-height-map",
+    "sim-to-real",
+    "AgiBot-A3",
+    "LAFAN1"
+  ],
+  "methodology": [
+    "physics-informed-world-model",
+    "residual-force-learning",
+    "rigid-body-dynamics",
+    "short-horizon-actor-critic",
+    "controlled-ablation"
+  ],
+  "ai_summary": {
+    "one_liner": "DynaMimic uses learned contact wrenches and residual forces with known rigid-body dynamics to train humanoid motion tracking through imagined rollouts.",
+    "problem": "An implicit next-state model must learn how similar actions produce different motion when the robot changes which links support its weight.",
+    "solution": "Predict constrained contact wrenches and a generalized residual, integrate them with the known robot dynamics, and optimize the actor through that differentiable state update.",
+    "key_result": "World-frame MPJPE falls by 18.6% across 60 full LAFAN1 clips and by 14.9% on A3 Parkour and 10.8% on GRAIL versus a SuperMimic baseline supplied with the same terrain input on the latter two.",
+    "limitations": [
+      "The terrain benchmarks reuse the training libraries and paired geometry.",
+      "The 40,000-cycle comparison estimates 5 h for DynaMimic versus 4 h for SuperMimic on one H800.",
+      "The hardware evidence is qualitative and uses a single robot model."
+    ]
+  },
+  "relations": [
+    {
+      "target": "2610-supermimic",
+      "type": "extends",
+      "note": "DynaMimic retains the imagination-based policy loop, replaces the implicit transition with wrench prediction and analytical forward dynamics, and adds terrain conditioning."
+    },
+    {
+      "target": "2602-perceptive-humanoid-parkour",
+      "type": "sharesTopicWith",
+      "note": "Both use local terrain information for humanoid parkour. DynaMimic studies reference tracking with paired geometry, while PHP studies autonomous motion selection and sequencing."
+    },
+    {
+      "target": "2509-omniretarget-interaction-preserving-retargeting",
+      "type": "sharesTopicWith",
+      "note": "Both address human-derived whole-body motion around scene geometry. OmniRetarget adapts references, while DynaMimic models the dynamics used to track them."
+    }
+  ],
+  "research_gaps": [
+    {
+      "question": "Do improvements persist on unseen obstacle sizes and terrain geometries without retraining?",
+      "source": "ai_analysis",
+      "relates_to": [
+        "terrain-generalization",
+        "motion-tracking"
+      ]
+    },
+    {
+      "question": "How sensitive is tracking to bias in simulator wrench labels and errors in terrain height maps?",
+      "source": "ai_analysis",
+      "relates_to": [
+        "contact-wrench",
+        "sim-to-real"
+      ]
+    },
+    {
+      "question": "How does tracking quality compare at matched wall-clock training budgets?",
+      "source": "ai_analysis",
+      "relates_to": [
+        "training-efficiency",
+        "physics-informed-world-model"
+      ]
+    }
+  ],
+  "future_directions": [
+    "Hold out entire obstacle geometries and motion families in evaluation.",
+    "Perturb terrain estimates and wrench supervision to measure sensitivity to modeling errors.",
+    "Compare learning curves at matched wall-clock budgets and report repeated hardware trial outcomes."
+  ],
+  "next_reading": [
+    "2610-supermimic",
+    "2602-perceptive-humanoid-parkour",
+    "2509-omniretarget-interaction-preserving-retargeting"
+  ]
+}

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29T06:41:14.456Z",
-  "total_posts": 95,
+  "generated_at": "2026-12-29T06:49:52.902Z",
+  "total_posts": 96,
   "posts": [
     {
       "post_number": 1,
@@ -7359,6 +7359,87 @@
       ],
       "visibility": "public",
       "allowed_groups": []
+    },
+    {
+      "post_number": 96,
+      "slug": "2611-dynamimic",
+      "content_type": "papers",
+      "title_en": "DynaMimic: Learning Contact Forces for Humanoid Motion Tracking",
+      "title_ko": "DynaMimic: 접촉력을 학습하는 휴머노이드 월드 모델",
+      "summary_ko": "같은 관절 명령도 손이 바닥에 닿아 있는지에 따라 휴머노이드의 몸을 다르게 움직인다. DynaMimic은 접촉력을 학습하고 로봇의 운동 방정식으로 다음 상태를 계산한다.",
+      "summary_en": "The same joint command can move a humanoid very differently when its hand touches the ground. DynaMimic learns the contact forces and uses the robot’s equations of motion to predict what happens next.",
+      "cover_image": "./cover.webp",
+      "cover_thumb": "./cover-thumb.webp",
+      "domain": "robotics",
+      "subfields": [
+        "humanoid-robotics",
+        "reinforcement-learning"
+      ],
+      "key_concepts": [
+        "differentiable-world-model",
+        "contact-wrench",
+        "forward-dynamics",
+        "motion-tracking",
+        "terrain-height-map",
+        "sim-to-real",
+        "AgiBot-A3",
+        "LAFAN1"
+      ],
+      "methodology": [
+        "physics-informed-world-model",
+        "residual-force-learning",
+        "rigid-body-dynamics",
+        "short-horizon-actor-critic",
+        "controlled-ablation"
+      ],
+      "contribution_type": "method-and-system",
+      "tags": [
+        "Papers",
+        "Robotics",
+        "Humanoid",
+        "World Models",
+        "Reinforcement Learning"
+      ],
+      "source_author": "Chaoyue Xing, Linyi Huang, Yiting He et al.",
+      "source_date": "2026-11-24",
+      "published_at": "2026-12-29T15:48:12+09:00",
+      "citation_count": null,
+      "ai_summary": {
+        "one_liner": "DynaMimic uses learned contact wrenches and residual forces with known rigid-body dynamics to train humanoid motion tracking through imagined rollouts.",
+        "problem": "An implicit next-state model must learn how similar actions produce different motion when the robot changes which links support its weight.",
+        "solution": "Predict constrained contact wrenches and a generalized residual, integrate them with the known robot dynamics, and optimize the actor through that differentiable state update.",
+        "key_result": "World-frame MPJPE falls by 18.6% across 60 full LAFAN1 clips and by 14.9% on A3 Parkour and 10.8% on GRAIL versus a SuperMimic baseline supplied with the same terrain input on the latter two.",
+        "limitations": [
+          "The terrain benchmarks reuse the training libraries and paired geometry.",
+          "The 40,000-cycle comparison estimates 5 h for DynaMimic versus 4 h for SuperMimic on one H800.",
+          "The hardware evidence is qualitative and uses a single robot model."
+        ]
+      },
+      "relations": [
+        {
+          "target": "2610-supermimic",
+          "type": "extends",
+          "note": "DynaMimic retains the imagination-based policy loop, replaces the implicit transition with wrench prediction and analytical forward dynamics, and adds terrain conditioning."
+        },
+        {
+          "target": "2602-perceptive-humanoid-parkour",
+          "type": "sharesTopicWith",
+          "note": "Both use local terrain information for humanoid parkour. DynaMimic studies reference tracking with paired geometry, while PHP studies autonomous motion selection and sequencing."
+        },
+        {
+          "target": "2509-omniretarget-interaction-preserving-retargeting",
+          "type": "sharesTopicWith",
+          "note": "Both address human-derived whole-body motion around scene geometry. OmniRetarget adapts references, while DynaMimic models the dynamics used to track them."
+        }
+      ],
+      "idea_status": null,
+      "related_posts": null,
+      "taxonomy_primary": "robotics/brain/rl-policy",
+      "taxonomy_secondary": [
+        "robotics/body/humanoid"
+      ],
+      "visibility": "public",
+      "allowed_groups": []
     }
   ],
   "knowledge_graph": {
@@ -8932,6 +9013,21 @@
         "from": "2610-supermimic",
         "to": "2501-humanoid-locomotion-manipulation-survey",
         "type": "sharesTopicWith"
+      },
+      {
+        "from": "2611-dynamimic",
+        "to": "2610-supermimic",
+        "type": "extends"
+      },
+      {
+        "from": "2611-dynamimic",
+        "to": "2602-perceptive-humanoid-parkour",
+        "type": "sharesTopicWith"
+      },
+      {
+        "from": "2611-dynamimic",
+        "to": "2509-omniretarget-interaction-preserving-retargeting",
+        "type": "sharesTopicWith"
       }
     ],
     "clusters": [
@@ -9124,13 +9220,16 @@
           85,
           87,
           88,
-          95
+          95,
+          96
         ],
         "core_concepts": [
           "zero-shot-sim-to-real",
           "Unitree-G1",
           "sim-to-real",
-          "digital-twins"
+          "digital-twins",
+          "motion-tracking",
+          "differentiable-world-model"
         ],
         "taxonomy_nodes": [
           "robotics/brain/rl-policy"
@@ -9268,7 +9367,8 @@
           13,
           72,
           82,
-          95
+          95,
+          96
         ],
         "core_concepts": [
           "sim-to-real"
@@ -9585,7 +9685,8 @@
       13,
       72,
       82,
-      95
+      95,
+      96
     ],
     "in-hand-translation": [
       13
@@ -11182,10 +11283,12 @@
       95
     ],
     "motion-tracking": [
-      95
+      95,
+      96
     ],
     "differentiable-world-model": [
-      95
+      95,
+      96
     ],
     "backpropagation-through-time": [
       95
@@ -11198,10 +11301,25 @@
     ],
     "BONES-SEED": [
       95
+    ],
+    "contact-wrench": [
+      96
+    ],
+    "forward-dynamics": [
+      96
+    ],
+    "terrain-height-map": [
+      96
+    ],
+    "AgiBot-A3": [
+      96
+    ],
+    "LAFAN1": [
+      96
     ]
   },
   "domain_stats": {
-    "robotics": 54,
+    "robotics": 55,
     "ml": 3,
     "ai": 7,
     "philosophy": 2,
@@ -11235,7 +11353,7 @@
     "ai/agent": 9,
     "robotics/hand/dexterous:secondary": 12,
     "robotics/arm/exoskeleton:secondary": 1,
-    "robotics/brain": 31,
+    "robotics/brain": 32,
     "ai/llm:secondary": 7,
     "ai/society": 6,
     "ai/agents:secondary": 3,
@@ -11252,7 +11370,7 @@
     "infra/serverless:secondary": 1,
     "ops/cleanup:secondary": 1,
     "robotics/brain/rl-policy:secondary": 2,
-    "robotics/brain/rl-policy": 10,
+    "robotics/brain/rl-policy": 11,
     "robotics/arm/force-control:secondary": 2,
     "ai/tooling:secondary": 2,
     "startup/career": 1,
@@ -11272,7 +11390,7 @@
     "robotics/physical-ai:secondary": 2,
     "startup/financing:secondary": 1,
     "ai/agentic-research:secondary": 1,
-    "robotics/body/humanoid:secondary": 3,
+    "robotics/body/humanoid:secondary": 4,
     "robotics/perception/depth:secondary": 1,
     "robotics/simulation/sim-to-real:secondary": 3,
     "robotics/whole-body": 1,
@@ -11298,7 +11416,7 @@
     "ai-organization/work:secondary": 1,
     "robotics/whole-body:secondary": 1,
     "robotics/arm": 5,
-    "robotics": 53,
+    "robotics": 54,
     "ai": 20,
     "biology": 2
   }
