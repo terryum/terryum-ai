@@ -1,0 +1,81 @@
+---
+locale: "en"
+title: "SuperMimic: One World Model for Humanoid Motion Tracking"
+summary: "SuperMimic learns a differentiable dynamics model from simulator experience and uses it to train a single humanoid tracking policy. One H100 surpassed the released SONIC checkpoint’s normalized return within three hours. The same approach transferred to a physical Unitree G1."
+card_summary: "Humanoid motions share the same body and contact dynamics. SuperMimic learns those dynamics once across the motion library and uses them to train a single tracking policy."
+terrys_memo: ""
+references:
+  - title: "BeyondMimic: From Motion Tracking to Versatile Humanoid Control via Guided Diffusion"
+    author: "Liao et al."
+    description: "Provides the shared tracking formulation and the basis for the PPO-Sim baseline."
+    arxiv_url: "https://arxiv.org/abs/2508.08241"
+    scholar_url: "https://scholar.google.com/scholar?q=2508.08241"
+    category: "foundational"
+  - title: "Accelerated Policy Learning with Parallel Differentiable Simulation"
+    author: "Xu et al."
+    description: "Introduces SHAC, the short-horizon actor–critic method that informs SuperMimic’s policy update."
+    arxiv_url: "https://arxiv.org/abs/2204.07137"
+    scholar_url: "https://scholar.google.com/scholar?q=2204.07137"
+    category: "foundational"
+  - title: "ControlVAE: Model-Based Learning of Generative Controllers for Physics-Based Characters"
+    author: "Yao et al."
+    description: "Uses a learned dynamics model to train reusable skill-conditioned controllers."
+    arxiv_url: "https://arxiv.org/abs/2210.06063"
+    scholar_url: "https://scholar.google.com/scholar?q=2210.06063"
+    category: "foundational"
+  - title: "SONIC: Supersizing Motion Tracking for Natural Humanoid Whole-Body Control"
+    author: "Luo et al."
+    description: "Provides the released generalist tracking checkpoint used in the large motion-library comparison."
+    arxiv_url: "https://arxiv.org/abs/2511.07820"
+    scholar_url: "https://scholar.google.com/scholar?q=2511.07820"
+    category: "recent"
+---
+
+## TL;DR
+
+Humanoid motions share the same body and contact dynamics. SuperMimic learns those dynamics once across the motion library and uses them to train a single tracking policy.
+
+## Problem
+
+A humanoid motion tracker turns reference trajectories into joint commands that the robot can execute. Training specialists for individual motions adds work as the library grows, and distilling their behavior can lose coverage. Training one generalist directly with model-free reinforcement learning can demand many simulated rollouts. SuperMimic asks whether the same learned body and contact dynamics can make policy learning cheaper across many references.
+
+## Core idea
+
+SuperMimic alternates between collecting experience, fitting a world model and updating the policy. The current policy collects transitions in MuJoCo Warp. A single dynamics model learns from those transitions across the motion library. Backpropagation through short predicted trajectories tells the controller how changing a joint command affects later states and rewards. The simulator supplies data, and gradients flow through the learned model.
+
+<Figure src="./fig-2.png" caption={"Figure 2. The policy collects simulator experience. The world model fits replay windows. The actor then differentiates imagined returns through the temporarily fixed model, and the critic estimates returns beyond the rollout."} number={2} />
+
+<Collapsible title="Detailed method">
+
+The replay buffer stores simulator states, executed actions and episode parameters such as friction and torso center of mass. The world model fits eight-step autoregressive windows using logged actions. Conditioning on the simulation parameters lets the model represent different dynamics with shared weights.
+
+A policy update starts from replay states and rolls forward 32 control steps with the model weights fixed. The policy consumes predicted observations with sensor noise added. A predicted termination probability smoothly discounts rewards after likely failure, and a critic estimates value beyond the rollout. Backpropagation through time carries the tracking objective through the model’s state and action Jacobians. The next iteration updates the dynamics model with fresh trajectories.
+
+The authors also train a velocity-command interface through the shared model. Its reward updates only the velocity encoder. The motion tracker’s reward trains the shared decoder.
+
+</Collapsible>
+
+## Main results
+
+- **Large-library comparison.** One H100 surpassed the released SONIC checkpoint’s normalized return of 0.90 within three hours. SONIC reports seven days on 128 L40s. The authors count simulator collection, model fitting and policy updates in the three hours. Checkpoint evaluation runs separately. The two methods trained on different GPU models and motion datasets.
+- **Motion coverage.** On 129,514 filtered BONES-SEED training clips, SONIC failed 179, SuperMimic failed 25 after three hours on one H100, and the two-H100 run failed zero after 9.8 hours. All policies used the same deterministic physics and termination rule for this benchmark.
+- **Controlled PPO comparison.** On 40 LAFAN1 clips, SuperMimic reached 0.82 normalized return in 1.2 hours on one GPU. PPO-Sim used the same motions, reward, network sizes and evaluation protocol, and reached 0.72 at best within 18 hours across its 1-, 4- and 8-GPU runs.
+
+<Figure src="./tab-8.png" caption={"Table A.8. Failed clips by motion group in the filtered BONES-SEED training set. SONIC uses its released checkpoint. Bold counts mean every clip in that group failed."} number={8} />
+
+## Achievements and limitations
+
+- Across the motion-library sweep from 1 to 264 hours, eight-step state prediction error stayed between 0.007 and 0.011. GPU-hours to a target return grew slowly over that sweep.
+- The authors deployed one policy on a physical Unitree G1 for four motions, including a side roll and two flips, without motion-specific tuning.
+- **Author-noted limitations.** The world model learns from simulator data on flat ground. The authors identify fitting the model with real robot data and extending it to terrain and object interaction as future work. They also leave open whether joint training helps once the velocity reward can update the shared decoder.
+- 🤖 **Evaluation scope.** The failure count measures coverage of training motions. A split that holds out entire motion families would directly test transfer to new references.
+
+<Figure src="./fig-3.png" caption={"Figure 3. The compute comparison uses 129,514 motions. As the motion library grows from 1 to 264 hours, compute to a target return rises slowly and normalized eight-step state prediction error stays between 0.007 and 0.011."} number={3} />
+
+<Figure src="./fig-6.png" caption={"Figure 6. A single policy executes a skipping jump, a side roll, a 90° flip, and an in-place 360° flip on a physical Unitree G1."} number={6} />
+
+[Paper, arXiv v3](https://arxiv.org/abs/2610.28480v3) · [Project and robot demos](https://supermimic.github.io/) · [Official code](https://github.com/HybridRobotics/supermimic)
+
+## Terry's memo
+
+- *(None)*

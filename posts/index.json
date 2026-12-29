@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-14T01:51:04.842Z",
-  "total_posts": 94,
+  "generated_at": "2026-12-29T06:41:14.456Z",
+  "total_posts": 95,
   "posts": [
     {
       "post_number": 1,
@@ -7276,6 +7276,89 @@
       ],
       "visibility": "public",
       "allowed_groups": []
+    },
+    {
+      "post_number": 95,
+      "slug": "2610-supermimic",
+      "content_type": "papers",
+      "title_en": "SuperMimic: One World Model for Humanoid Motion Tracking",
+      "title_ko": "SuperMimic: 월드 모델 하나로 학습하는 휴머노이드 동작 추적",
+      "summary_ko": "여러 휴머노이드 동작에는 같은 몸체와 접촉 물리가 적용된다. SuperMimic은 전체 동작 라이브러리에서 공유하는 동역학을 하나의 월드 모델에 학습하고, 이 모델로 추적 정책 하나를 훈련한다.",
+      "summary_en": "Humanoid motions share the same body and contact dynamics. SuperMimic learns those dynamics once across the motion library and uses them to train a single tracking policy.",
+      "cover_image": "./cover.webp",
+      "cover_thumb": "./cover-thumb.webp",
+      "domain": "robotics",
+      "subfields": [
+        "humanoid-robotics",
+        "reinforcement-learning"
+      ],
+      "key_concepts": [
+        "humanoid-whole-body-control",
+        "motion-tracking",
+        "differentiable-world-model",
+        "backpropagation-through-time",
+        "imagined-rollouts",
+        "model-based-rl",
+        "sim-to-real",
+        "Unitree-G1",
+        "BONES-SEED"
+      ],
+      "methodology": [
+        "online-model-based-rl",
+        "autoregressive-world-model",
+        "short-horizon-actor-critic",
+        "domain-randomization",
+        "controlled-ablation"
+      ],
+      "contribution_type": "method-and-system",
+      "tags": [
+        "Papers",
+        "Robotics",
+        "Humanoid",
+        "World Models",
+        "Reinforcement Learning"
+      ],
+      "source_author": "Qiayuan Liao, Yiyang Shao, Junfeng Long et al.",
+      "source_date": "2026-10-20",
+      "published_at": "2026-12-29T15:41:08+09:00",
+      "citation_count": null,
+      "ai_summary": {
+        "one_liner": "SuperMimic trains one humanoid motion tracker by differentiating short imagined trajectories through a learned dynamics model shared across the motion library.",
+        "problem": "Training a general-purpose tracker for a large library of humanoid motions can take substantial simulator and policy optimization compute.",
+        "solution": "Fit an autoregressive dynamics surrogate on simulator replay and alternate its updates with short-horizon actor–critic policy updates via backpropagation through time.",
+        "key_result": "One H100 surpassed the released SONIC checkpoint's normalized return within 3 h, with 25 versus 179 failures on 129,514 training clips. The two-H100 run had zero failures after 9.8 h.",
+        "limitations": [
+          "The principal benchmark evaluates training clips.",
+          "The SONIC comparison uses different GPU models and training data.",
+          "The dynamics model learns from simulation and the training setup uses flat ground.",
+          "The velocity reward only updates the velocity encoder in the multi-interface experiment."
+        ]
+      },
+      "relations": [
+        {
+          "target": "2512-sim2real-humanoid-locomotion-15min",
+          "type": "sharesGoalWith",
+          "note": "Both study faster training for humanoid tracking and sim-to-real transfer. FastSAC/FastTD3 optimize off-policy in simulation, while SuperMimic takes policy gradients through learned dynamics."
+        },
+        {
+          "target": "2509-omniretarget-interaction-preserving-retargeting",
+          "type": "sharesTopicWith",
+          "note": "Both train Unitree G1 whole-body policies from retargeted references. OmniRetarget focuses on preserving scene interactions when creating references."
+        },
+        {
+          "target": "2501-humanoid-locomotion-manipulation-survey",
+          "type": "sharesTopicWith",
+          "note": "The survey puts learning-based humanoid whole-body tracking in context with model-based control and loco-manipulation."
+        }
+      ],
+      "idea_status": null,
+      "related_posts": null,
+      "taxonomy_primary": "robotics/brain/rl-policy",
+      "taxonomy_secondary": [
+        "robotics/whole-body"
+      ],
+      "visibility": "public",
+      "allowed_groups": []
     }
   ],
   "knowledge_graph": {
@@ -8834,6 +8917,21 @@
         "from": "2604-harnessing-claude-intelligence",
         "to": "2502-ai-co-scientist",
         "type": "related"
+      },
+      {
+        "from": "2610-supermimic",
+        "to": "2512-sim2real-humanoid-locomotion-15min",
+        "type": "sharesGoalWith"
+      },
+      {
+        "from": "2610-supermimic",
+        "to": "2509-omniretarget-interaction-preserving-retargeting",
+        "type": "sharesTopicWith"
+      },
+      {
+        "from": "2610-supermimic",
+        "to": "2501-humanoid-locomotion-manipulation-survey",
+        "type": "sharesTopicWith"
       }
     ],
     "clusters": [
@@ -9025,7 +9123,8 @@
           82,
           85,
           87,
-          88
+          88,
+          95
         ],
         "core_concepts": [
           "zero-shot-sim-to-real",
@@ -9168,7 +9267,8 @@
         "post_numbers": [
           13,
           72,
-          82
+          82,
+          95
         ],
         "core_concepts": [
           "sim-to-real"
@@ -9484,7 +9584,8 @@
     "sim-to-real": [
       13,
       72,
-      82
+      82,
+      95
     ],
     "in-hand-translation": [
       13
@@ -10540,7 +10641,8 @@
     "Unitree-G1": [
       70,
       71,
-      72
+      72,
+      95
     ],
     "perceptive-humanoid-parkour": [
       71
@@ -11075,10 +11177,31 @@
     ],
     "distributed-correction": [
       94
+    ],
+    "humanoid-whole-body-control": [
+      95
+    ],
+    "motion-tracking": [
+      95
+    ],
+    "differentiable-world-model": [
+      95
+    ],
+    "backpropagation-through-time": [
+      95
+    ],
+    "imagined-rollouts": [
+      95
+    ],
+    "model-based-rl": [
+      95
+    ],
+    "BONES-SEED": [
+      95
     ]
   },
   "domain_stats": {
-    "robotics": 53,
+    "robotics": 54,
     "ml": 3,
     "ai": 7,
     "philosophy": 2,
@@ -11112,7 +11235,7 @@
     "ai/agent": 9,
     "robotics/hand/dexterous:secondary": 12,
     "robotics/arm/exoskeleton:secondary": 1,
-    "robotics/brain": 30,
+    "robotics/brain": 31,
     "ai/llm:secondary": 7,
     "ai/society": 6,
     "ai/agents:secondary": 3,
@@ -11129,7 +11252,7 @@
     "infra/serverless:secondary": 1,
     "ops/cleanup:secondary": 1,
     "robotics/brain/rl-policy:secondary": 2,
-    "robotics/brain/rl-policy": 9,
+    "robotics/brain/rl-policy": 10,
     "robotics/arm/force-control:secondary": 2,
     "ai/tooling:secondary": 2,
     "startup/career": 1,
@@ -11173,8 +11296,9 @@
     "career/trust-capital": 1,
     "startup/career:secondary": 1,
     "ai-organization/work:secondary": 1,
+    "robotics/whole-body:secondary": 1,
     "robotics/arm": 5,
-    "robotics": 52,
+    "robotics": 53,
     "ai": 20,
     "biology": 2
   }

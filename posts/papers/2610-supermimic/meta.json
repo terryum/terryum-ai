@@ -1,0 +1,202 @@
+{
+  "post_id": "2610-supermimic",
+  "slug": "2610-supermimic",
+  "post_number": 95,
+  "published_at": "2026-12-29T15:41:08+09:00",
+  "updated_at": "2026-12-29T15:41:08+09:00",
+  "status": "published",
+  "content_type": "papers",
+  "visibility": "public",
+  "node_type": "paper",
+  "tags": [
+    "Papers",
+    "Robotics",
+    "Humanoid",
+    "World Models",
+    "Reinforcement Learning"
+  ],
+  "display_tags": [
+    "Humanoid",
+    "World Model",
+    "Motion Tracking"
+  ],
+  "cover_image": "./cover.webp",
+  "cover_thumb": "./cover-thumb.webp",
+  "cover_figure_number": 6,
+  "cover_caption": "Figure 6. A single policy executes a skipping jump, a side roll, a 90° flip, and an in-place 360° flip on a physical Unitree G1.",
+  "thumb_source": "./fig-6.png",
+  "thumb_position": "centre",
+  "reading_time_min": 5,
+  "source_date": "2026-10-20",
+  "source_type": "arXiv",
+  "source_venue": "CoRL 2026 (Oral)",
+  "source_url": "https://arxiv.org/abs/2610.28480",
+  "source_title": "SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model",
+  "source_author": "Qiayuan Liao, Yiyang Shao, Junfeng Long et al.",
+  "source_authors_full": [
+    {
+      "name": "Qiayuan Liao",
+      "affiliation": "University of California, Berkeley"
+    },
+    {
+      "name": "Yiyang Shao",
+      "affiliation": "University of California, Berkeley"
+    },
+    {
+      "name": "Junfeng Long",
+      "affiliation": "University of California, Berkeley"
+    },
+    {
+      "name": "Kevin Zakka",
+      "affiliation": "University of California, Berkeley"
+    },
+    {
+      "name": "Roberto Horowitz",
+      "affiliation": "University of California, Berkeley"
+    },
+    {
+      "name": "Pieter Abbeel",
+      "affiliation": "University of California, Berkeley"
+    },
+    {
+      "name": "Koushil Sreenath",
+      "affiliation": "University of California, Berkeley"
+    }
+  ],
+  "source_project_url": "https://supermimic.github.io/",
+  "source_code_url": "https://github.com/HybridRobotics/supermimic",
+  "arxiv_id": "2610.28480",
+  "doi": "10.48550/arXiv.2610.28480",
+  "bibtex_key": "liao2026supermimic",
+  "google_scholar_url": "https://scholar.google.com/citations?hl=en&user=QGpxkvkAAAAJ",
+  "figures": [
+    {
+      "number": 2,
+      "src": "./fig-2.png",
+      "caption": "Figure 2. The policy collects simulator experience. The world model fits replay windows. The actor then differentiates imagined returns through the temporarily fixed model, and the critic estimates returns beyond the rollout.",
+      "caption_ko": "그림 2. 정책이 시뮬레이터에서 경험을 수집하고, 월드 모델은 리플레이 버퍼에서 뽑은 구간으로 학습한다. 정책을 갱신할 때는 월드 모델을 잠시 고정하고 예측 궤적의 수익을 미분한다. 가치 함수는 예측 구간 이후의 수익을 추정한다."
+    },
+    {
+      "number": 3,
+      "src": "./fig-3.png",
+      "caption": "Figure 3. The compute comparison uses 129,514 motions. As the motion library grows from 1 to 264 hours, compute to a target return rises slowly and normalized eight-step state prediction error stays between 0.007 and 0.011.",
+      "caption_ko": "그림 3. 동작 129,514개로 학습 비용과 추적 성능을 비교했다. 데이터가 1시간에서 264시간으로 늘어날 때 목표 수익에 도달하는 데 드는 연산량은 완만하게 증가했고, 정규화한 8스텝 상태 예측 오차는 0.007~0.011 범위에 머물렀다."
+    },
+    {
+      "number": 6,
+      "src": "./fig-6.png",
+      "caption": "Figure 6. A single policy executes a skipping jump, a side roll, a 90° flip, and an in-place 360° flip on a physical Unitree G1.",
+      "caption_ko": "그림 6. 실제 Unitree G1에서 정책 하나로 스키핑 점프, 옆구르기, 90도 플립, 제자리 360도 플립을 수행했다."
+    }
+  ],
+  "tables": [
+    {
+      "number": 8,
+      "src": "./tab-8.png",
+      "caption": "Table A.8. Failed clips by motion group in the filtered BONES-SEED training set. SONIC uses its released checkpoint. Bold counts mean every clip in that group failed.",
+      "caption_ko": "표 A.8. 필터링한 BONES-SEED 학습 데이터에서 동작 유형별 추적 실패 수를 집계했다. SONIC은 공개 체크포인트를 사용했다. 굵게 표시한 수는 해당 유형의 모든 클립이 실패했음을 뜻한다."
+    }
+  ],
+  "domain": "robotics",
+  "subfields": [
+    "humanoid-robotics",
+    "reinforcement-learning"
+  ],
+  "taxonomy_primary": "robotics/brain/rl-policy",
+  "taxonomy_secondary": [
+    "robotics/whole-body"
+  ],
+  "contribution_type": "method-and-system",
+  "key_concepts": [
+    "humanoid-whole-body-control",
+    "motion-tracking",
+    "differentiable-world-model",
+    "backpropagation-through-time",
+    "imagined-rollouts",
+    "model-based-rl",
+    "sim-to-real",
+    "Unitree-G1",
+    "BONES-SEED"
+  ],
+  "methodology": [
+    "online-model-based-rl",
+    "autoregressive-world-model",
+    "short-horizon-actor-critic",
+    "domain-randomization",
+    "controlled-ablation"
+  ],
+  "ai_summary": {
+    "one_liner": "SuperMimic trains one humanoid motion tracker by differentiating short imagined trajectories through a learned dynamics model shared across the motion library.",
+    "problem": "Training a general-purpose tracker for a large library of humanoid motions can take substantial simulator and policy optimization compute.",
+    "solution": "Fit an autoregressive dynamics surrogate on simulator replay and alternate its updates with short-horizon actor–critic policy updates via backpropagation through time.",
+    "key_result": "One H100 surpassed the released SONIC checkpoint's normalized return within 3 h, with 25 versus 179 failures on 129,514 training clips. The two-H100 run had zero failures after 9.8 h.",
+    "limitations": [
+      "The principal benchmark evaluates training clips.",
+      "The SONIC comparison uses different GPU models and training data.",
+      "The dynamics model learns from simulation and the training setup uses flat ground.",
+      "The velocity reward only updates the velocity encoder in the multi-interface experiment."
+    ]
+  },
+  "relations": [
+    {
+      "target": "2512-sim2real-humanoid-locomotion-15min",
+      "type": "sharesGoalWith",
+      "note": "Both study faster training for humanoid tracking and sim-to-real transfer. FastSAC/FastTD3 optimize off-policy in simulation, while SuperMimic takes policy gradients through learned dynamics."
+    },
+    {
+      "target": "2509-omniretarget-interaction-preserving-retargeting",
+      "type": "sharesTopicWith",
+      "note": "Both train Unitree G1 whole-body policies from retargeted references. OmniRetarget focuses on preserving scene interactions when creating references."
+    },
+    {
+      "target": "2501-humanoid-locomotion-manipulation-survey",
+      "type": "sharesTopicWith",
+      "note": "The survey puts learning-based humanoid whole-body tracking in context with model-based control and loco-manipulation."
+    }
+  ],
+  "research_gaps": [
+    {
+      "question": "Would allowing velocity rewards to update the shared decoder improve jointly trained goal interfaces?",
+      "source": "author",
+      "relates_to": [
+        "multi-interface-control",
+        "shared-decoder"
+      ]
+    },
+    {
+      "question": "Can real robot transitions refine the simulator-trained model and improve system identification?",
+      "source": "author",
+      "relates_to": [
+        "sim-to-real",
+        "system-identification"
+      ]
+    },
+    {
+      "question": "How well does a shared model accommodate uneven terrain and object contacts?",
+      "source": "author",
+      "relates_to": [
+        "contact-dynamics",
+        "loco-manipulation"
+      ]
+    },
+    {
+      "question": "How large is the coverage gap between training clips and held-out motion families under identical rollout conditions?",
+      "source": "ai_analysis",
+      "relates_to": [
+        "motion-generalization",
+        "benchmark-design"
+      ]
+    }
+  ],
+  "future_directions": [
+    "Compare concurrent and sequential interface training while allowing both objectives to update the decoder.",
+    "Fit model corrections on hardware transitions and measure their effect on physical tracking.",
+    "Extend training and evaluation to terrain variation and object interaction.",
+    "Hold out motion families and report tracking error and termination rates by group."
+  ],
+  "next_reading": [
+    "2512-sim2real-humanoid-locomotion-15min",
+    "2509-omniretarget-interaction-preserving-retargeting",
+    "2501-humanoid-locomotion-manipulation-survey"
+  ]
+}
