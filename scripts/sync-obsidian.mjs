@@ -528,7 +528,11 @@ async function main() {
   console.log(`  Mode: ${initMode ? 'init' : 'sync'}${dryRun ? ' (dry-run)' : ''}`);
   if (slugFilter) console.log(`  Filter: ${slugFilter}`);
 
-  if (!(await fs.stat(VAULT_ROOT).catch(() => null))?.isDirectory()) {
+  const vaultStat = await fs.stat(VAULT_ROOT).catch(err => {
+    if (err.code === 'ENOENT') return null;
+    throw err;
+  });
+  if (!(vaultStat?.isDirectory() || (initMode && !vaultStat))) {
     console.error(`Vault directory not found: ${VAULT_ROOT}. Specify it with --vault=<path> or OBSIDIAN_VAULT_PATH.`);
     process.exitCode = 1;
     return;
