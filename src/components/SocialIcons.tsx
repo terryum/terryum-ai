@@ -7,7 +7,7 @@ import { SITE_CONFIG } from '@/lib/site-config';
 // First entry is the primary (used for mailto on touch devices).
 const EMAIL_PARTS: readonly (readonly [string, string])[] = [
   ['terry', 'cosmax.com'],
-  ['terry', 'artlab.ai'],
+  ['terry.t.um', 'gmail.com'],
 ];
 
 /** 기본 노출 아이콘 (순서대로) */

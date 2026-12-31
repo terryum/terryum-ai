@@ -98,7 +98,7 @@ export default async function AboutPage({
         </h2>
         <div className="flex flex-col gap-1">
           <ContactEmail localPart="terry" domain="cosmax.com" fallbackLabel="Cosmax" />
-          <ContactEmail localPart="terry" domain="artlab.ai"  fallbackLabel="ArtLab" />
+          <ContactEmail localPart="terry.t.um" domain="gmail.com" fallbackLabel="Gmail" />
         </div>
       </section>
     </div>
