@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29T07:05:16.083Z",
-  "total_posts": 97,
+  "generated_at": "2026-12-31T09:26:03.026Z",
+  "total_posts": 98,
   "posts": [
     {
       "post_number": 1,
@@ -7523,6 +7523,90 @@
       ],
       "visibility": "public",
       "allowed_groups": []
+    },
+    {
+      "post_number": 98,
+      "slug": "2612-pi1-action-native",
+      "content_type": "papers",
+      "title_en": "π₁: Training Vision and Robot Actions Together",
+      "title_ko": "π₁: 시각과 로봇 행동을 함께 사전학습하다",
+      "summary_ko": "π₁은 시각과 행동을 함께 사전학습하고, 작업 진행 상황을 판단하는 추론과 구체적인 움직임을 정하는 추론을 서로 다른 주기로 실행한다.",
+      "summary_en": "π₁ learns vision and action in the same pre-training run and uses separate reasoning loops to keep track of a task and decide how to move.",
+      "cover_image": "./cover.webp",
+      "cover_thumb": "./cover-thumb.webp",
+      "domain": "robotics",
+      "subfields": [
+        "vision-language-action",
+        "robot-learning",
+        "dexterous-manipulation"
+      ],
+      "key_concepts": [
+        "VLA",
+        "action-native pre-training",
+        "embodied reasoning",
+        "physical task horizon",
+        "cross-embodiment transfer",
+        "advantage conditioning",
+        "video co-training"
+      ],
+      "methodology": [
+        "joint vision-language-action pre-training",
+        "action and video flow matching",
+        "distributional temporal-difference learning",
+        "continuous advantage quantile conditioning",
+        "asynchronous task and motion reasoning",
+        "duration-stratified real-robot evaluation"
+      ],
+      "contribution_type": "system",
+      "tags": [
+        "Papers",
+        "Robotics",
+        "VLA",
+        "Physical Intelligence",
+        "Long-Horizon Manipulation"
+      ],
+      "source_author": "Physical Intelligence",
+      "source_date": "2026-12-16",
+      "published_at": "2026-12-31T09:25:25Z",
+      "citation_count": null,
+      "ai_summary": {
+        "one_liner": "π₁ jointly pre-trains vision and robot actions and uses asynchronous task and motion reasoning for dexterous, long-horizon control.",
+        "problem": "Robot policies must turn detailed instructions into a sequence of grounded manipulations, track progress, and recover from errors across unfamiliar scenes.",
+        "solution": "Initialize with text-only Qwen3 8B, train a robot-grounded vision encoder, jointly learn action and future-video generation, and condition the policy on a continuous advantage quantile.",
+        "key_result": "In over 10,000 episodes spanning 600 hours, the authors report a physical task horizon of 6 min 53 s for π₁ versus 39 s for π₀.₇, with about 3.1× the success throughput.",
+        "limitations": [
+          "Consistent zero-shot transfer on long-horizon dexterous tasks remains open.",
+          "The reported horizon measures partial progress and depends on the evaluated tasks and teleoperation reference."
+        ]
+      },
+      "relations": [
+        {
+          "target": "2410-pi0-vla-flow-model",
+          "type": "usesMethodIn",
+          "note": "Uses the π₀ action flow-matching noise schedule."
+        },
+        {
+          "target": "2511-pi0-6-recap",
+          "type": "extends",
+          "note": "Extends binary advantage conditioning to continuous quantiles and jointly trains the value expert."
+        },
+        {
+          "target": "2604-pi0-7-steerable-generalist-vla",
+          "type": "reviews",
+          "note": "Compares with π₀.₇ on physical task horizon, adapted long tasks, and embodiment transfer."
+        },
+        {
+          "target": "2609-astra-llm-as-robot-policy",
+          "type": "sharesTopicWith",
+          "note": "Both study physical control with general multimodal models. π₁ evaluates the later GPT-6.2 Astra baseline."
+        }
+      ],
+      "idea_status": null,
+      "related_posts": null,
+      "taxonomy_primary": "robotics/brain/vla",
+      "taxonomy_secondary": [],
+      "visibility": "public",
+      "allowed_groups": []
     }
   ],
   "knowledge_graph": {
@@ -9126,6 +9210,26 @@
         "from": "2611-envisioning-agentic-robotics",
         "to": "2603-capx-coding-agents-manipulation",
         "type": "sharesTopicWith"
+      },
+      {
+        "from": "2612-pi1-action-native",
+        "to": "2410-pi0-vla-flow-model",
+        "type": "usesMethodIn"
+      },
+      {
+        "from": "2612-pi1-action-native",
+        "to": "2511-pi0-6-recap",
+        "type": "extends"
+      },
+      {
+        "from": "2612-pi1-action-native",
+        "to": "2604-pi0-7-steerable-generalist-vla",
+        "type": "reviews"
+      },
+      {
+        "from": "2612-pi1-action-native",
+        "to": "2609-astra-llm-as-robot-policy",
+        "type": "sharesTopicWith"
       }
     ],
     "clusters": [
@@ -9145,7 +9249,8 @@
           62,
           67,
           89,
-          92
+          92,
+          98
         ],
         "core_concepts": [
           "VLA",
@@ -9368,7 +9473,8 @@
           62,
           67,
           89,
-          92
+          92,
+          98
         ],
         "core_concepts": [
           "VLA"
@@ -9582,7 +9688,8 @@
       62,
       67,
       89,
-      92
+      92,
+      98
     ],
     "flow-matching": [
       1,
@@ -11459,10 +11566,28 @@
     ],
     "execution-contracts": [
       97
+    ],
+    "action-native pre-training": [
+      98
+    ],
+    "embodied reasoning": [
+      98
+    ],
+    "physical task horizon": [
+      98
+    ],
+    "cross-embodiment transfer": [
+      98
+    ],
+    "advantage conditioning": [
+      98
+    ],
+    "video co-training": [
+      98
     ]
   },
   "domain_stats": {
-    "robotics": 56,
+    "robotics": 57,
     "ml": 3,
     "ai": 7,
     "philosophy": 2,
@@ -11486,7 +11611,7 @@
     "Career": 2
   },
   "taxonomy_stats": {
-    "robotics/brain/vla": 13,
+    "robotics/brain/vla": 14,
     "robotics/arm:secondary": 20,
     "robotics/arm/force-control": 2,
     "robotics/hand/tactile": 10,
@@ -11496,7 +11621,7 @@
     "ai/agent": 9,
     "robotics/hand/dexterous:secondary": 12,
     "robotics/arm/exoskeleton:secondary": 1,
-    "robotics/brain": 33,
+    "robotics/brain": 34,
     "ai/llm:secondary": 7,
     "ai/society": 6,
     "ai/agents:secondary": 3,
@@ -11560,7 +11685,7 @@
     "robotics/whole-body:secondary": 1,
     "ai/agent:secondary": 1,
     "robotics/arm": 5,
-    "robotics": 55,
+    "robotics": 56,
     "ai": 20,
     "biology": 2
   }

@@ -1,0 +1,86 @@
+---
+locale: "en"
+title: "π₁: Training Vision and Robot Actions Together"
+summary: "Physical Intelligence trains vision and robot actions together from a text-only backbone. On its real-robot benchmark, π₁ extends the estimated physical task horizon from 39 seconds for π₀.₇ to 6 minutes 53 seconds."
+card_summary: "π₁ learns vision and action in the same pre-training run and uses separate reasoning loops to keep track of a task and decide how to move."
+terrys_memo: ""
+references:
+  - title: "π₀: A Vision-Language-Action Flow Model for General Robot Control"
+    author: "Black et al. (2024)"
+    description: "Introduces the flow-matching action policy and noise schedule that π₁ builds on."
+    arxiv_url: "https://arxiv.org/abs/2410.24164"
+    scholar_url: "https://scholar.google.com/scholar?q=2410.24164"
+    category: "foundational"
+  - title: "π*₀.₆: A VLA That Learns From Experience"
+    author: "Physical Intelligence (2025)"
+    description: "Introduces RECAP and binary advantage conditioning, which π₁ extends to continuous quantiles."
+    arxiv_url: "https://arxiv.org/abs/2511.14759"
+    scholar_url: "https://scholar.google.com/scholar?q=2511.14759"
+    category: "foundational"
+  - title: "EgoLAP: Learning from Egocentric Human Data through Language-Action Reasoning"
+    author: "Zha et al. (2026)"
+    description: "Uses grounded descriptions of individual motions to learn from egocentric human video, a precedent for π₁’s motion reasoning."
+    arxiv_url: "https://arxiv.org/abs/2610.08726"
+    scholar_url: "https://scholar.google.com/scholar?q=2610.08726"
+    category: "foundational"
+  - title: "π₀.₇: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities"
+    author: "Physical Intelligence et al. (2026)"
+    description: "Provides the main previous-generation baseline for task horizon and transfer to new bodies."
+    arxiv_url: "https://arxiv.org/abs/2604.15483"
+    scholar_url: "https://scholar.google.com/scholar?q=2604.15483"
+    category: "recent"
+---
+
+## TL;DR
+
+π₁ learns vision and action in the same pre-training run and uses separate reasoning loops to keep track of a task and decide how to move.
+
+## Problem
+
+A robot that can grasp or fold an object still has to interpret detailed instructions, track what has already happened, and recover from mistakes to finish a multi-step task. Web images, text, and video provide semantic and spatial knowledge, while robot experience shows how actions change the physical scene. Physical Intelligence investigates whether learning these signals together during multimodal pre-training gives a policy better representations for both reasoning and control.
+
+## Core idea
+
+- **Action-native pre-training.** π₁ starts from text-only Qwen3 8B and learns visual understanding and robot actions together. A vision transformer trained from scratch receives supervision for actions, object grounding, and dense visual prediction.
+- **One generation expert for actions and video.** Flow matching models continuous action chunks and future video latents. Video prediction supplies a learning signal for contact and object motion. At runtime, the expert generates action chunks from observations and reasoning.
+- **Two levels of reasoning.** Task reasoning keeps a plan and a text memory of progress and objects. Motion reasoning turns the next subtask into a grounded description of how to move, such as rotating an object on its edge to make it easier to grasp.
+
+<Figure src="./fig-3.png" caption="Figure 3: Overview of the π₁ model architecture. π₁ is an action-native multi-modal model that unifies perception, embodied reasoning, and continuous action generation. It takes a short history of image observations, a task prompt, and optionally detailed metadata and advantage conditioning as input. It performs reasoning about the task and the next motions in text, and predicts continuous actions via flow matching with a generation expert. During training, we additionally train π₁ to predict discretized action tokens and future video latents, and use a value expert to compute train-time advantages on the fly." />
+
+<Collapsible title="Method details">
+
+The model combines robot demonstrations and autonomous rollouts with egocentric human video and web data. Separate generation and value experts attend to the backbone's cached representations. During co-training, video tokens may attend to action tokens. The reverse attention path is masked, so the action generator can run without predicting future frames.
+
+The value expert learns distributions for both state and state-action values using temporal-difference learning. π₁ replaces the binary advantage signal in RECAP with a continuous quantile that ranks an action chunk against alternatives in context. Conditioning on a high quantile steers the policy toward higher-value behavior in mixed-quality data.
+
+Visual memory keeps the current multi-camera observation and five preceding observations sampled at 1 Hz. At runtime, the task reasoning loop updates roughly every 1–2 seconds, while motion reasoning updates roughly every 250 milliseconds. The action generator uses the latest available reasoning output.
+
+</Collapsible>
+
+## Main results
+
+- **Physical task horizon.** Across 300-plus tasks in eight unseen environments and over 10,000 episodes, π₁ reached **6 min 53 s**, compared with **39 s** for π₀.₇. Task duration is the time an expert needs to complete the task using the same robot by remote control. The horizon estimates where the probability of completing over half the steps reaches 50%. The authors report about **3.1×** as many successes per hour as π₀.₇.
+- **Ablation.** On the long-task subset, swapping in an off-the-shelf Qwen3-VL backbone reduced progress from **78.7% to 58.8%**. Removing task and motion reasoning reduced it to **71.3%** (Fig. 17).
+- **Spatial understanding.** π₁ scored **83.6 on RoboSpatial**, ahead of Gemini 4 Carbon (81.7) and GPT-6.2 Astra (76.2) in the authors’ evaluation. Table 2 also lists results reported by other labs, some of which use different splits or metrics.
+
+<Figure src="./fig-7.png" caption="Figure 7: With over 600 hours of evaluations, we measure how well π₁ generalizes to unseen, long-horizon manipulation tasks in terms of achieved task horizon by fitting the task progress as a function of task duration (top). Note, in the top-left plot we display bucketed averages as small dots for brevity and illustrative purposes, though the fits are derived from all episodes. We show task progress (bottom-left) and success throughput (bottom-right) to capture both overall progress and the speed through the task. Our successive model generations can achieve 50% task progress on exponentially longer tasks, and can solve significantly longer tasks than models such as GPT-6.2 Astra or Fable 5.2. Note that the x-axis in the top-left plot and y-axis in the top-right plot are in log scale. Similarly, our models achieve a significantly higher success throughput than previous models, nearly 3.1 times higher than π₀.₇ or 6.7 times higher than GPT-6.2 Astra." />
+
+<Figure src="./tab-2.png" caption="Table 2: π₁ compared with frontier API models and embodied VLMs from other labs on ten public benchmarks. Bold indicates the highest score among the models we evaluated. Results from other labs are taken from the cited sources and may use different evaluation splits or metrics." />
+
+## Achievements and limitations
+
+**Achievements**
+
+- The same model supports vision-language questions and direct physical control. The authors evaluate grounding and spatial reasoning alongside real-robot throughput.
+- On two unseen physical robot bodies, π₁ averaged over 90% progress on relatively simple manipulation tasks. Separate task-adapted experiments showed multi-step behavior in cooking, kitting, and wire-harness assembly.
+
+**Limitations**
+
+- The authors identify reliable zero-shot transfer of long, dexterous tasks to unfamiliar bodies as an open problem. They point to richer memory, continual learning from deployment, and robust recovery as priorities for multi-hour autonomy.
+- 🤖 The headline horizon describes partial progress. A curve based on full completion or completion without intervention would answer a different question about which workflows can be delegated.
+
+[Technical report](https://www.pi.website/download/pi1.pdf) · [Official blog and robot demonstrations](https://www.pi.website/blog/pi1)
+
+## Terry's memo
+
+- *(None)*

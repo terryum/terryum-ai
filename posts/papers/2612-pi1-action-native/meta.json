@@ -1,0 +1,868 @@
+{
+  "slug": "2612-pi1-action-native",
+  "post_id": "2612-pi1-action-native",
+  "post_number": 98,
+  "node_type": "paper",
+  "content_type": "papers",
+  "status": "published",
+  "visibility": "public",
+  "published_at": "2026-12-31T09:25:25Z",
+  "updated_at": "2026-12-31T09:25:25Z",
+  "domain": "robotics",
+  "subfields": [
+    "vision-language-action",
+    "robot-learning",
+    "dexterous-manipulation"
+  ],
+  "taxonomy_primary": "robotics/brain/vla",
+  "taxonomy_secondary": [],
+  "contribution_type": "system",
+  "source_type": "Technical Report",
+  "source_url": "https://www.pi.website/download/pi1.pdf",
+  "source_project_url": "https://www.pi.website/blog/pi1",
+  "source_title": "π₁: Action-native pre-training for long-horizon reasoning and dexterous control",
+  "source_author": "Physical Intelligence",
+  "source_authors_full": [
+    {
+      "name": "Physical Intelligence"
+    },
+    {
+      "name": "Ali Amin"
+    },
+    {
+      "name": "Jon Anderson"
+    },
+    {
+      "name": "Raichelle Aniceto"
+    },
+    {
+      "name": "Gregory Arruiza"
+    },
+    {
+      "name": "Felix Bailey"
+    },
+    {
+      "name": "Ashwin Balakrishna"
+    },
+    {
+      "name": "Greg Balke"
+    },
+    {
+      "name": "Allan Bishop"
+    },
+    {
+      "name": "Kevin Black"
+    },
+    {
+      "name": "George Bokinsky"
+    },
+    {
+      "name": "Jackie Brosamer"
+    },
+    {
+      "name": "Jack Brown"
+    },
+    {
+      "name": "Sam Butera"
+    },
+    {
+      "name": "Shihao Cao"
+    },
+    {
+      "name": "Chris Cashman"
+    },
+    {
+      "name": "Cecilia Casquino"
+    },
+    {
+      "name": "Thomas Charbonnier"
+    },
+    {
+      "name": "Will Chen"
+    },
+    {
+      "name": "Sung Cheong"
+    },
+    {
+      "name": "Yoon Choi"
+    },
+    {
+      "name": "Vedant Choudhary"
+    },
+    {
+      "name": "Ryan Co"
+    },
+    {
+      "name": "Foster Collins"
+    },
+    {
+      "name": "Ken Conley"
+    },
+    {
+      "name": "Grace Connors"
+    },
+    {
+      "name": "Julian Cross"
+    },
+    {
+      "name": "Yeira De Ita"
+    },
+    {
+      "name": "Joshua Del Rosario"
+    },
+    {
+      "name": "Karan Dhabalia"
+    },
+    {
+      "name": "Maitrayee Dhaka"
+    },
+    {
+      "name": "Jared Di Carlo"
+    },
+    {
+      "name": "Katie Douglass"
+    },
+    {
+      "name": "Danny Driess"
+    },
+    {
+      "name": "Michael Equi"
+    },
+    {
+      "name": "Adnan Esmail"
+    },
+    {
+      "name": "Yunhao Fang"
+    },
+    {
+      "name": "Alex Finch"
+    },
+    {
+      "name": "Chelsea Finn"
+    },
+    {
+      "name": "Adán Flores-Ramírez"
+    },
+    {
+      "name": "Kevin Fu"
+    },
+    {
+      "name": "Nick Gallery"
+    },
+    {
+      "name": "Thomas Godden"
+    },
+    {
+      "name": "Camille Gomez"
+    },
+    {
+      "name": "Ivan Goryachev"
+    },
+    {
+      "name": "Nico Grande"
+    },
+    {
+      "name": "John Gratson"
+    },
+    {
+      "name": "Lachy Groom"
+    },
+    {
+      "name": "Kevin Guenthner"
+    },
+    {
+      "name": "Shiven Gupta"
+    },
+    {
+      "name": "Haroun Habeeb"
+    },
+    {
+      "name": "Xiaochuang Han"
+    },
+    {
+      "name": "Hunter Hancock"
+    },
+    {
+      "name": "Comus Hardman"
+    },
+    {
+      "name": "Karol Hausman"
+    },
+    {
+      "name": "Patrick Hermann"
+    },
+    {
+      "name": "Michael Hicks"
+    },
+    {
+      "name": "Ricky Hoang"
+    },
+    {
+      "name": "Gashon Hussein"
+    },
+    {
+      "name": "Victor Hwang"
+    },
+    {
+      "name": "Brian Ichter"
+    },
+    {
+      "name": "Charwin Idolyantes"
+    },
+    {
+      "name": "Connor Jacobsen"
+    },
+    {
+      "name": "Szymon Jakubczak"
+    },
+    {
+      "name": "Sourish Jasti"
+    },
+    {
+      "name": "Rowan Jen"
+    },
+    {
+      "name": "Donald Jewkes"
+    },
+    {
+      "name": "Tim Jones"
+    },
+    {
+      "name": "Gregg Kammerer"
+    },
+    {
+      "name": "Tim Kanarsky"
+    },
+    {
+      "name": "Ben Katz"
+    },
+    {
+      "name": "Kay Ke"
+    },
+    {
+      "name": "Mairbek Khadikov"
+    },
+    {
+      "name": "Shahan Khan"
+    },
+    {
+      "name": "Wilhelm Klopp"
+    },
+    {
+      "name": "Anirudh Kotamraju"
+    },
+    {
+      "name": "Chandra Kuchi"
+    },
+    {
+      "name": "Jesse La Salle"
+    },
+    {
+      "name": "Marinda Lamb"
+    },
+    {
+      "name": "Devin LeBlanc"
+    },
+    {
+      "name": "Brendon LeCount"
+    },
+    {
+      "name": "Kobe Lee"
+    },
+    {
+      "name": "Sergey Levine"
+    },
+    {
+      "name": "Xinyu Li"
+    },
+    {
+      "name": "Zhihao Li"
+    },
+    {
+      "name": "Adrian Li-Bell"
+    },
+    {
+      "name": "Vladislav Lialin"
+    },
+    {
+      "name": "Zhonglin Liang"
+    },
+    {
+      "name": "Michael Lim"
+    },
+    {
+      "name": "Wallace Lim"
+    },
+    {
+      "name": "Katherine Liu"
+    },
+    {
+      "name": "Alex Lopez"
+    },
+    {
+      "name": "Shawn Lorenzo"
+    },
+    {
+      "name": "Yao Lu"
+    },
+    {
+      "name": "Spencer Lund"
+    },
+    {
+      "name": "Enyu Luo"
+    },
+    {
+      "name": "Peter Malolepszy"
+    },
+    {
+      "name": "Vishnu Mano"
+    },
+    {
+      "name": "Luisa Mao"
+    },
+    {
+      "name": "Nandan Marwaha"
+    },
+    {
+      "name": "Thaddeus McCracken"
+    },
+    {
+      "name": "Steve McLaughlin"
+    },
+    {
+      "name": "Mario Melo"
+    },
+    {
+      "name": "Suvir Mirchandani"
+    },
+    {
+      "name": "Ashin Modak"
+    },
+    {
+      "name": "Aikys Mongush"
+    },
+    {
+      "name": "Jenny Morin"
+    },
+    {
+      "name": "Riis Motta"
+    },
+    {
+      "name": "Philip Mullins"
+    },
+    {
+      "name": "Kyle Munoz"
+    },
+    {
+      "name": "Liam Murphy"
+    },
+    {
+      "name": "Cameron Myers"
+    },
+    {
+      "name": "Suraj Nair"
+    },
+    {
+      "name": "Raya North"
+    },
+    {
+      "name": "Aditya Oberai"
+    },
+    {
+      "name": "Harnoor Oberoi"
+    },
+    {
+      "name": "Corrie O’Brien"
+    },
+    {
+      "name": "Theo Ogbebor"
+    },
+    {
+      "name": "Andrew Origel"
+    },
+    {
+      "name": "Juan Ortega"
+    },
+    {
+      "name": "Jenny Pan"
+    },
+    {
+      "name": "Sundar Pandian"
+    },
+    {
+      "name": "Seohong Park"
+    },
+    {
+      "name": "Tyler Patterson"
+    },
+    {
+      "name": "Jeremy Pavlakovich"
+    },
+    {
+      "name": "Gerald Peralta"
+    },
+    {
+      "name": "Mark Peralta"
+    },
+    {
+      "name": "Nathan Perez"
+    },
+    {
+      "name": "Karl Pertsch"
+    },
+    {
+      "name": "Shiedo Pidlaoan"
+    },
+    {
+      "name": "Ian Rackow"
+    },
+    {
+      "name": "Roshan Rajan"
+    },
+    {
+      "name": "Adhitya Narayan Rajkumar"
+    },
+    {
+      "name": "Daniel Ratner"
+    },
+    {
+      "name": "Ben Ray"
+    },
+    {
+      "name": "Nick Reiser"
+    },
+    {
+      "name": "Allen Ren"
+    },
+    {
+      "name": "Seth Robles"
+    },
+    {
+      "name": "Alexander Rodriguez"
+    },
+    {
+      "name": "Owen Salamunovich"
+    },
+    {
+      "name": "Garima Sangwan"
+    },
+    {
+      "name": "Gavin Schelske"
+    },
+    {
+      "name": "Charvi Sharma"
+    },
+    {
+      "name": "Bodhi Shartner"
+    },
+    {
+      "name": "Steve Shepard"
+    },
+    {
+      "name": "Baifeng Shi"
+    },
+    {
+      "name": "Lucy Shi"
+    },
+    {
+      "name": "Souvik Sil"
+    },
+    {
+      "name": "Charles Sim"
+    },
+    {
+      "name": "Axel Simon"
+    },
+    {
+      "name": "Luke Simonson"
+    },
+    {
+      "name": "Cassandra Sin"
+    },
+    {
+      "name": "Liam Sky"
+    },
+    {
+      "name": "Jeffrey Smith"
+    },
+    {
+      "name": "Laura Smith"
+    },
+    {
+      "name": "Jost Tobias Springenberg"
+    },
+    {
+      "name": "Kyle Stachowicz"
+    },
+    {
+      "name": "Kevin Sullivan"
+    },
+    {
+      "name": "Sim Sun"
+    },
+    {
+      "name": "Benjamin Swanson"
+    },
+    {
+      "name": "Ninette Tan"
+    },
+    {
+      "name": "Jimmy Tanner"
+    },
+    {
+      "name": "Stone Tao"
+    },
+    {
+      "name": "Shalom Tekeste"
+    },
+    {
+      "name": "Anthony Theis"
+    },
+    {
+      "name": "Dan Ton"
+    },
+    {
+      "name": "Siam Tonmoy"
+    },
+    {
+      "name": "Anna Tsoi"
+    },
+    {
+      "name": "Brian Tuan"
+    },
+    {
+      "name": "Arun Vinayak"
+    },
+    {
+      "name": "Quan Vuong"
+    },
+    {
+      "name": "Andrew Wagenmaker"
+    },
+    {
+      "name": "Anna Walling"
+    },
+    {
+      "name": "Haohuan Wang"
+    },
+    {
+      "name": "Jason Wang"
+    },
+    {
+      "name": "Renhao Wang"
+    },
+    {
+      "name": "XuDong Wang"
+    },
+    {
+      "name": "Yang Wang"
+    },
+    {
+      "name": "Yue Wang"
+    },
+    {
+      "name": "Adam Wei"
+    },
+    {
+      "name": "Nathan Wenger"
+    },
+    {
+      "name": "Chris Whalen"
+    },
+    {
+      "name": "Sam Whitmore"
+    },
+    {
+      "name": "Blake Williams"
+    },
+    {
+      "name": "Keith Williams"
+    },
+    {
+      "name": "Max Williams"
+    },
+    {
+      "name": "Megan Winagle"
+    },
+    {
+      "name": "Jonathan Wong"
+    },
+    {
+      "name": "Qing Xu"
+    },
+    {
+      "name": "Jingyun Yang"
+    },
+    {
+      "name": "Sha Yi"
+    },
+    {
+      "name": "Kiv Yildiz"
+    },
+    {
+      "name": "Xi Yin"
+    },
+    {
+      "name": "Sukwon Yoo"
+    },
+    {
+      "name": "Kayla Young"
+    },
+    {
+      "name": "Jeffrey Yu"
+    },
+    {
+      "name": "Mayra Zamudio"
+    },
+    {
+      "name": "Lihan Zha"
+    },
+    {
+      "name": "Andy Zhang"
+    },
+    {
+      "name": "Daniel Zhang"
+    },
+    {
+      "name": "Junyi Zhang"
+    },
+    {
+      "name": "Wuming Zhang"
+    },
+    {
+      "name": "Zilin Zhang"
+    },
+    {
+      "name": "JiaBao Zhen"
+    },
+    {
+      "name": "Yushen Zheng"
+    },
+    {
+      "name": "Sergio Zurita"
+    }
+  ],
+  "source_date": "2026-12-16",
+  "google_scholar_url": "https://scholar.google.com/scholar?q=Action-native-pre-training-for-long-horizon",
+  "tags": [
+    "Papers",
+    "Robotics",
+    "VLA",
+    "Physical Intelligence",
+    "Long-Horizon Manipulation"
+  ],
+  "display_tags": [
+    "VLA",
+    "Robot Foundation Model",
+    "Long-Horizon Manipulation"
+  ],
+  "reading_time_min": 6,
+  "cover_image": "./cover.webp",
+  "cover_thumb": "./cover-thumb.webp",
+  "cover_figure_number": 2,
+  "cover_caption": "π₁ combines common-sense reasoning with highly dexterous robot control to solve complex, long-horizon tasks like assembling electronic components or preparing unseen recipes. π₁ interleaves language reasoning and robot control to process complex task prompts, break long-horizon tasks into subtasks, and intelligently react to failures along the way.",
+  "thumb_source": "./fig-2.png",
+  "figures": [
+    {
+      "number": 1,
+      "src": "./fig-1.png",
+      "caption": "We measure the throughput and physical task horizon for π₁ and prior models to estimate the duration of tasks that each model can perform autonomously. π₁ significantly extends the achievable horizon of physical autonomy. For examples of long-horizon tasks that π₁ can perform, see Fig. 2 and Fig. 10.",
+      "caption_ko": "π₁과 이전 모델의 성공 처리량과 물리 작업 지평을 측정해 각 모델이 자율적으로 수행할 수 있는 작업의 길이를 추정한다. π₁은 물리 작업의 자율 수행 지평을 크게 늘린다. π₁이 수행할 수 있는 장기 작업의 예시는 그림 2와 10에 나와 있다."
+    },
+    {
+      "number": 2,
+      "src": "./fig-2.png",
+      "caption": "π₁ combines common-sense reasoning with highly dexterous robot control to solve complex, long-horizon tasks like assembling electronic components or preparing unseen recipes. π₁ interleaves language reasoning and robot control to process complex task prompts, break long-horizon tasks into subtasks, and intelligently react to failures along the way.",
+      "caption_ko": "π₁은 상식 추론과 정교한 로봇 제어를 결합해 전자 부품 조립이나 처음 보는 조리법으로 요리하기 같은 복잡한 장기 작업을 수행한다. 언어 추론과 로봇 제어를 번갈아 수행하며 복잡한 지시를 해석하고 작업을 하위 작업으로 나누며 도중에 생긴 실패에 대응한다."
+    },
+    {
+      "number": 3,
+      "src": "./fig-3.png",
+      "caption": "Overview of the π₁ model architecture. π₁ is an action-native multi-modal model that unifies perception, embodied reasoning, and continuous action generation. It takes a short history of image observations, a task prompt, and optionally detailed metadata and advantage conditioning as input. It performs reasoning about the task and the next motions in text, and predicts continuous actions via flow matching with a generation expert. During training, we additionally train π₁ to predict discretized action tokens and future video latents, and use a value expert to compute train-time advantages on the fly.",
+      "caption_ko": "π₁ 모델의 구조. π₁은 지각, 체화 추론, 연속 행동 생성을 통합하는 행동 중심 멀티모달 모델이다. 최근 이미지 관측 이력과 작업 지시를 입력으로 받고 선택적으로 세부 메타데이터와 어드밴티지 조건을 받는다. 작업과 다음 동작을 텍스트로 추론하고 생성 전문가에서 플로 매칭으로 연속 행동을 예측한다. 학습 중에는 이산화된 행동 토큰과 미래 영상 잠재 표현도 예측하며, 가치 전문가가 학습 중에 어드밴티지를 계산한다."
+    },
+    {
+      "number": 4,
+      "src": "./fig-4.png",
+      "caption": "π₁ leverages grounded reasoning at inference time. Reasoning is structured into task-level and motion-level reasoning, and π₁ adaptively chooses the reasoning effort at inference time to balance performance and speed.",
+      "caption_ko": "π₁은 추론 단계에서 관측에 근거한 추론을 활용한다. 추론은 작업 수준과 동작 수준으로 나뉘며, π₁은 성능과 속도의 균형을 맞추도록 추론량을 조절한다."
+    },
+    {
+      "number": 5,
+      "src": "./fig-5.png",
+      "caption": "We conducted our diverse evaluations across 8 different unseen household and commercial environments which we set up to reflect realistic constraints our robots could face in deployment settings. These include a large number of diverse objects staged in realistically messy ways, which greatly increases the burden on our policies to precisely reason about what task they need to perform and focus only on the necessary aspects of the environment.",
+      "caption_ko": "로봇이 실제 배치 환경에서 마주할 제약을 반영해 처음 보는 가정 및 상업 환경 8곳에서 다양한 평가를 수행했다. 여러 물건을 현실처럼 어지럽게 배치했다. 그만큼 정책은 필요한 작업을 정확히 파악하고 환경의 관련 요소에 집중하기 위해 더 많은 추론을 해야 한다."
+    },
+    {
+      "number": 6,
+      "src": "./fig-6.png",
+      "caption": "We show 6 example tasks from our evaluation suite of over 300 tasks, ordered from a 12-second, single-step manipulation to a 21-minute, 103-step task in which the robot serves and clears a dish for two. Each card shows the environment, the time a human teleoperator takes to complete the task, the number of manipulation steps it requires (excluding base motion), and a summary of the task (bold) followed by its language instruction. Teleoperation time is the geometric mean over successful teleoperated episodes for the task.",
+      "caption_ko": "300개가 넘는 평가 작업에서 예시 6개를 골라 12초짜리 단일 조작부터 2인분을 내고 치우는 21분짜리 103단계 작업까지 나열했다. 각 카드에는 환경, 원격조작자가 작업을 마치는 데 걸린 시간, 이동 베이스를 제외한 조작 단계 수, 굵게 표시한 작업 요약과 언어 지시가 들어 있다. 원격조작 시간은 성공한 원격조작 에피소드에 걸린 시간의 기하평균이다."
+    },
+    {
+      "number": 7,
+      "src": "./fig-7.png",
+      "caption": "With over 600 hours of evaluations, we measure how well π₁ generalizes to unseen, long-horizon manipulation tasks in terms of achieved task horizon by fitting the task progress as a function of task duration (top). Note, in the top-left plot we display bucketed averages as small dots for brevity and illustrative purposes, though the fits are derived from all episodes. We show task progress (bottom-left) and success throughput (bottom-right) to capture both overall progress and the speed through the task. Our successive model generations can achieve 50% task progress on exponentially longer tasks, and can solve significantly longer tasks than models such as GPT-6.2 Astra or Fable 5.2. Note that the x-axis in the top-left plot and y-axis in the top-right plot are in log scale. Similarly, our models achieve a significantly higher success throughput than previous models, nearly 3.1 times higher than π₀.₇ or 6.7 times higher than GPT-6.2 Astra.",
+      "caption_ko": "600시간이 넘는 평가를 바탕으로 작업 시간에 따른 진행도를 적합해 π₁이 처음 보는 장기 조작 작업에 얼마나 일반화되는지 지평으로 측정한다(위). 왼쪽 위 작은 점은 보기 쉽게 표시한 구간별 평균이며 곡선 적합에는 전체 에피소드를 사용했다. 전체 진행도와 수행 속도를 함께 보기 위해 진행도(왼쪽 아래)와 시간당 성공 건수(오른쪽 아래)도 제시한다. 새 모델 세대로 갈수록 진행도 50%에 도달하는 작업의 길이가 지수적으로 늘었으며 GPT-6.2 Astra나 Fable 5.2보다 훨씬 긴 작업을 수행한다. 왼쪽 위 가로축과 오른쪽 위 세로축은 로그 척도다. 성공 처리량도 이전 모델보다 높아 π₀.₇의 약 3.1배, GPT-6.2 Astra의 약 6.7배에 이른다."
+    },
+    {
+      "number": 8,
+      "src": "./fig-8.png",
+      "caption": "Examples of tasks from our task horizon evaluation. Columns are the eight evaluation environments, and rows group tasks by duration, measured as the time a human teleoperator takes to complete the task: under 30 s, 30 s to 1 min, 1 min to 3 min, and 3 min to 32 min. Each cell shows one representative task from that environment and horizon, with a summary (bold), its language instruction, the number of manipulation steps (excluding base motion) and its teleoperation time. The percentage measures the average task progress of π₁ over all tasks in the cell, where a task’s progress is the fraction of subtasks completed successfully. We find that π₁ is able to complete tasks over a wide variety of horizons across a diverse set of environments, with performance degrading gracefully as task duration increases.",
+      "caption_ko": "작업 지평 평가의 예시. 열은 평가 환경 8곳을, 행은 원격조작자의 완료 시간에 따라 30초 미만, 30초~1분, 1~3분, 3~32분으로 나눈 작업을 나타낸다. 각 칸에는 대표 작업의 요약(굵은 글씨), 언어 지시, 이동 베이스를 제외한 조작 단계 수, 원격조작 시간이 들어 있다. 백분율은 해당 칸에 속한 모든 작업의 π₁ 평균 진행도이며, 각 작업의 진행도는 성공적으로 마친 하위 작업의 비율이다. π₁은 여러 환경에서 길이가 다양한 작업을 수행하며, 시간이 길어질수록 성능이 점진적으로 낮아진다."
+    },
+    {
+      "number": 9,
+      "src": "./fig-9.png",
+      "caption": "π₁ reasoning in real-robot rollouts. Each panel shows the camera view when π₁ produces the reasoning (trace start) and the outcome of that reasoning (trace end). Top, task-level reasoning: π₁ uses memory of objects out of view to plan where to go next, recovers when an object slips from its gripper, and reorders steps when one would block another. Bottom, motion-level reasoning: π₁ reasons about dexterous motions based on object states, geometry and task constraints, and chooses effective motion strategies to carry them out.",
+      "caption_ko": "실제 로봇 실행 중에 나타난 π₁의 추론. 각 패널은 π₁이 추론을 생성할 때의 카메라 화면(추론 시작)과 그 결과(추론 종료)를 보여 준다. 위쪽의 작업 수준 추론에서는 시야 밖 물체를 기억해 다음 이동을 계획하고, 그리퍼에서 물체가 빠지면 복구하고, 한 단계가 다른 단계를 방해하면 순서를 바꾼다. 아래쪽의 동작 수준 추론에서는 물체 상태와 기하 구조, 작업 제약을 바탕으로 세밀한 동작을 추론하고 효과적인 수행 전략을 선택한다."
+    },
+    {
+      "number": 10,
+      "src": "./fig-10.png",
+      "caption": "Rollouts of π₁ on challenging long-horizon tasks. π₁ combines reasoning with dexterous manipulation to break complex tasks like assembling a wire harness into the required steps and execute them (top row), follow complex prompts like where to stow each type of laundry (bottom row) or which objects to assemble in a given kitting task (second row), and recover from failures with common sense, like discarding dropped pieces of food or removing superfluous items during kit assembly (middle two rows). Each row comprises the prompt and sample frames from an example π₁ trial on the corresponding task. The wall-clock duration of that trial is shown in the top-right corner of the row.",
+      "caption_ko": "어려운 장기 작업에서 π₁의 실행 예시. π₁은 추론과 정교한 조작을 결합해 와이어 하니스 조립을 필요한 단계로 나누어 수행하고(맨 위), 세탁물 종류별로 정리할 위치(맨 아래)나 키트에 넣을 물품(둘째 줄)처럼 복잡한 지시를 따른다. 떨어진 식재료를 버리거나 키트에 잘못 넣은 물품을 빼는 등 실패에도 상식에 따라 대응한다(가운데 두 줄). 각 행은 해당 작업의 지시와 π₁ 실행 예시에서 뽑은 프레임을 보여 준다. 각 실행에 걸린 실제 시간은 행의 오른쪽 위에 표시했다."
+    },
+    {
+      "number": 11,
+      "src": "./fig-11.png",
+      "caption": "Performance on challenging long-horizon tasks. On laundry, kitting, wire harness, dish preparation, and grocery, π₁ has higher average task progress or more items placed correctly than π₀.₇ and GPT-6.2 Astra, and on espresso it has a lower pull-time error. For some tasks such as dish preparation, π₁ outperforms them by as much as 3x. Times in parentheses (∼n minutes) are a rough estimate of task length based on the median wall-clock duration of successful or near-successful π₁ trials in these evaluations.",
+      "caption_ko": "어려운 장기 작업에서의 성능. 세탁물 정리, 키트 포장, 와이어 하니스 조립, 요리, 장보기 물품 정리에서 π₁은 π₀.₇과 GPT-6.2 Astra보다 평균 진행도가 높거나 더 많은 물품을 올바르게 배치했다. 에스프레소 추출 시간 오차도 더 작았다. 요리 등 일부 작업에서는 최대 3배의 성능을 보였다. 괄호 속 시간(약 n분)은 성공했거나 성공에 가까웠던 π₁ 평가 에피소드에서 실제 소요 시간의 중앙값으로 추정한 작업 길이다."
+    },
+    {
+      "number": 12,
+      "src": "./fig-12.png",
+      "caption": "Unseen embodiments for π₁. We test π₁’s ability to generalize to unseen embodiments on a variety of simulated robots (left) and real robots (right). In simulation we test on a FANUC CRX-5iA (single-arm and bimanual), Flexiv Rizon 4 (single-arm and bimanual), Kinova Gen3, Rethink Sawyer, UFactory Lite 6, and Dexmate Vega-1P. In the real world we test on a Dexmate Vega-1P and a FANUC CRX-30iA.",
+      "caption_ko": "π₁이 학습에서 접하지 않은 로봇 기체. 시뮬레이션(왼쪽)과 실제 로봇(오른쪽)에서 새 기체로 일반화하는 능력을 평가했다. 시뮬레이션에서는 FANUC CRX-5iA와 Flexiv Rizon 4의 단팔 및 양팔 구성, Kinova Gen3, Rethink Sawyer, UFactory Lite 6, Dexmate Vega-1P를 시험했다. 실제 로봇으로는 Dexmate Vega-1P와 FANUC CRX-30iA를 시험했다."
+    },
+    {
+      "number": 13,
+      "src": "./fig-13.png",
+      "caption": "Generalization to unseen embodiments with π₁. π₁ generalizes zero-shot to embodiments entirely absent from the training mix, a large improvement over π₀.₇, on both simulated (left) and real (right) robot platforms. Whereas π₀.₇ loses over 90% of its performance when moving from the in-distribution ARX robot to an unseen platform, π₁, in particular with thinking, exhibits a much smaller drop.",
+      "caption_ko": "π₁의 새 로봇 기체 일반화. 시뮬레이션(왼쪽)과 실제 로봇(오른쪽) 모두에서 π₁은 학습 데이터에 없던 기체로 제로샷 일반화하며 π₀.₇을 크게 앞선다. π₀.₇은 학습 분포에 포함된 ARX에서 새 기체로 옮기면 성능이 90% 넘게 떨어지지만, π₁은 하락 폭이 훨씬 작으며 추론을 사용하는 경우 특히 그렇다."
+    },
+    {
+      "number": 14,
+      "src": "./fig-14.png",
+      "caption": "We evaluate π₁ on general VLM benchmarks and compare to frontier API models and open models. From left to right: average score over all 56 benchmarks, the 18 in-house benchmarks and the 38 public benchmarks, each computed as the unweighted mean of per-benchmark scores; VLA performance as successes per hour for π₁ and for GPT-6.2 Astra and Fable 5.2 controlling the robot directly; and median latency per question on a log scale (lower is better).",
+      "caption_ko": "일반 VLM 벤치마크에서 π₁을 최신 API 모델 및 공개 모델과 비교했다. 왼쪽부터 전체 56개, 자체 18개, 공개 38개 벤치마크의 평균 점수(각 벤치마크 점수의 비가중 평균), π₁과 로봇을 직접 제어한 GPT-6.2 Astra 및 Fable 5.2의 시간당 성공 건수, 질문당 지연 시간 중앙값(로그 척도, 작을수록 좋음)을 표시했다."
+    },
+    {
+      "number": 15,
+      "src": "./fig-15.png",
+      "caption": "Results by robot capability and benchmark category. The first four panels show the in-house benchmark categories, and the remaining six show the embodied categories of the public benchmarks. Each panel reports the unweighted mean over the benchmarks it contains.",
+      "caption_ko": "로봇 역량과 벤치마크 범주별 결과. 처음 네 패널은 자체 벤치마크의 범주를, 나머지 여섯 패널은 공개 벤치마크의 체화 역량 범주를 보여 준다. 각 패널은 해당 벤치마크의 비가중 평균을 표시한다."
+    },
+    {
+      "number": 16,
+      "src": "./fig-16.png",
+      "caption": "Vision encoder probe results for SigLIPv2, Qwen3-VL, and π₁ ViT. The probes are trained on top of the frozen visual features on held-out datasets.",
+      "caption_ko": "SigLIPv2, Qwen3-VL, π₁ ViT의 시각 인코더 프로브 결과. 평가용으로 분리한 데이터셋에서 동결된 시각 특징 위에 프로브를 학습했다."
+    },
+    {
+      "number": 17,
+      "src": "./fig-17.png",
+      "caption": "Ablations of key design decisions. We ablate the performance of π₁ by removing key algorithmic components both at pre-training (video co-training, base VLM) and inference-time (reasoning, advantage conditioning) on both short-horizon and long-horizon tasks. Our results show the model improves with each addition.",
+      "caption_ko": "주요 설계 선택에 대한 제거 실험. 사전학습 요소(영상 공동학습, 기반 VLM)와 추론 단계 요소(추론, 어드밴티지 조건)를 각각 빼고 짧은 작업과 긴 작업에서 π₁의 성능을 비교했다. 각 요소를 추가할 때마다 성능이 개선됐다."
+    }
+  ],
+  "tables": [
+    {
+      "number": 1,
+      "src": "./tab-1.png",
+      "caption": "Evaluation benchmarks for testing π₁’s general VLM capabilities.",
+      "caption_ko": "π₁의 일반 VLM 역량을 평가하는 벤치마크 목록."
+    },
+    {
+      "number": 2,
+      "src": "./tab-2.png",
+      "caption": "π₁ compared with frontier API models and embodied VLMs from other labs on ten public benchmarks. Bold indicates the highest score among the models we evaluated. Results from other labs are taken from the cited sources and may use different evaluation splits or metrics.",
+      "caption_ko": "공개 벤치마크 10개에서 최신 API 모델 및 다른 연구소의 체화 VLM과 π₁을 비교했다. 굵은 글씨는 저자들이 직접 평가한 모델 가운데 최고 점수를 나타낸다. 다른 연구소 결과는 인용한 출처에서 가져왔으며 평가 분할이나 지표가 다를 수 있다."
+    }
+  ],
+  "terrys_memo": "",
+  "key_concepts": [
+    "VLA",
+    "action-native pre-training",
+    "embodied reasoning",
+    "physical task horizon",
+    "cross-embodiment transfer",
+    "advantage conditioning",
+    "video co-training"
+  ],
+  "methodology": [
+    "joint vision-language-action pre-training",
+    "action and video flow matching",
+    "distributional temporal-difference learning",
+    "continuous advantage quantile conditioning",
+    "asynchronous task and motion reasoning",
+    "duration-stratified real-robot evaluation"
+  ],
+  "ai_summary": {
+    "one_liner": "π₁ jointly pre-trains vision and robot actions and uses asynchronous task and motion reasoning for dexterous, long-horizon control.",
+    "problem": "Robot policies must turn detailed instructions into a sequence of grounded manipulations, track progress, and recover from errors across unfamiliar scenes.",
+    "solution": "Initialize with text-only Qwen3 8B, train a robot-grounded vision encoder, jointly learn action and future-video generation, and condition the policy on a continuous advantage quantile.",
+    "key_result": "In over 10,000 episodes spanning 600 hours, the authors report a physical task horizon of 6 min 53 s for π₁ versus 39 s for π₀.₇, with about 3.1× the success throughput.",
+    "limitations": [
+      "Consistent zero-shot transfer on long-horizon dexterous tasks remains open.",
+      "The reported horizon measures partial progress and depends on the evaluated tasks and teleoperation reference."
+    ]
+  },
+  "relations": [
+    {
+      "target": "2410-pi0-vla-flow-model",
+      "type": "usesMethodIn",
+      "note": "Uses the π₀ action flow-matching noise schedule."
+    },
+    {
+      "target": "2511-pi0-6-recap",
+      "type": "extends",
+      "note": "Extends binary advantage conditioning to continuous quantiles and jointly trains the value expert."
+    },
+    {
+      "target": "2604-pi0-7-steerable-generalist-vla",
+      "type": "reviews",
+      "note": "Compares with π₀.₇ on physical task horizon, adapted long tasks, and embodiment transfer."
+    },
+    {
+      "target": "2609-astra-llm-as-robot-policy",
+      "type": "sharesTopicWith",
+      "note": "Both study physical control with general multimodal models. π₁ evaluates the later GPT-6.2 Astra baseline."
+    }
+  ],
+  "research_gaps": [
+    {
+      "question": "How can long-horizon dexterous policies transfer zero-shot to unseen robot bodies consistently?",
+      "source": "author",
+      "relates_to": [
+        "cross-embodiment transfer",
+        "physical task horizon"
+      ]
+    },
+    {
+      "question": "What memory and recovery mechanisms are needed for multi-hour autonomy in changing real environments?",
+      "source": "author",
+      "relates_to": [
+        "embodied reasoning",
+        "physical task horizon"
+      ]
+    },
+    {
+      "question": "How does the estimated horizon change when completion or intervention-free execution replaces the partial-progress criterion?",
+      "source": "ai_analysis",
+      "relates_to": [
+        "physical task horizon"
+      ]
+    }
+  ],
+  "future_directions": [
+    "Learn continually from deployment experience and check for regressions on held-out tasks.",
+    "Extend visual and textual memory and evaluate recovery under changing scene conditions.",
+    "Repeat duration-stratified long-task evaluations on unseen robot bodies."
+  ],
+  "next_reading": [
+    "2511-pi0-6-recap",
+    "2604-pi0-7-steerable-generalist-vla",
+    "2609-astra-llm-as-robot-policy"
+  ]
+}
