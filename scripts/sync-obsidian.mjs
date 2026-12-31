@@ -10,8 +10,7 @@
  * Vault path resolution order:
  *   1. --vault=<path> CLI flag
  *   2. OBSIDIAN_VAULT_PATH env var
- *   3. ~/Codes/personal/terry-obsidian/vault (current canonical location)
- *   4. ~/Documents/Obsidian Vault (legacy fallback)
+ *   3. ~/Codes/terry/context/obsidian/vault (current canonical location)
  */
 
 import fs from 'fs/promises';
@@ -32,22 +31,10 @@ const args = process.argv.slice(2);
 const slugFilter = args.find(a => a.startsWith('--slug='))?.split('=')[1] || null;
 const dryRun = args.includes('--dry-run');
 const initMode = args.includes('--init');
-const vaultArg = args.find(a => a.startsWith('--vault='))?.split('=')[1] || null;
+const vaultArg = args.find(a => a.startsWith('--vault='))?.slice('--vault='.length);
 
-async function resolveVaultRoot() {
-  if (vaultArg) return vaultArg;
-  if (process.env.OBSIDIAN_VAULT_PATH) return process.env.OBSIDIAN_VAULT_PATH;
-  const candidates = [
-    path.join(os.homedir(), 'Codes', 'personal', 'terry-obsidian', 'vault'),
-    path.join(os.homedir(), 'Documents', 'Obsidian Vault'),
-  ];
-  for (const c of candidates) {
-    try { await fs.access(c); return c; } catch {}
-  }
-  return candidates[0];
-}
-
-const VAULT_ROOT = await resolveVaultRoot();
+const VAULT_ROOT = path.resolve(vaultArg || process.env.OBSIDIAN_VAULT_PATH
+  || path.join(os.homedir(), 'Codes', 'terry', 'context', 'obsidian', 'vault'));
 
 // ── Vault folder structure ──
 // Mirrors the homepage tabs (Papers / Essays / Notes) — content_type
@@ -541,15 +528,10 @@ async function main() {
   console.log(`  Mode: ${initMode ? 'init' : 'sync'}${dryRun ? ' (dry-run)' : ''}`);
   if (slugFilter) console.log(`  Filter: ${slugFilter}`);
 
-  // Check vault exists (unless init)
-  try {
-    await fs.access(VAULT_ROOT);
-  } catch {
-    if (!initMode) {
-      console.warn(`⚠ Vault directory not found: ${VAULT_ROOT}`);
-      console.warn('  Use --init to create folder structure, or --vault=<path> to specify.');
-      process.exit(0);
-    }
+  if (!(await fs.stat(VAULT_ROOT).catch(() => null))?.isDirectory()) {
+    console.error(`Vault directory not found: ${VAULT_ROOT}. Specify it with --vault=<path> or OBSIDIAN_VAULT_PATH.`);
+    process.exitCode = 1;
+    return;
   }
 
   // Init: create folder structure
@@ -808,17 +790,24 @@ async function main() {
   // Stored formats seen in the wild (from oldest to newest):
   //   "From Terry/..."                       (very old vault-relative — pre-restructure)
   //   "vault/From Terry/..."                 (repo-relative — pre-restructure)
-  //   "~/Codes/personal/terry-obsidian/..."  (tilde-absolute)
+  //   "~/Codes/personal/context/obsidian/..."  (legacy tilde-absolute)
   //   "/Users/.../vault/..."                 (absolute)
   //   "vault/Public/..." | "vault/Private/..." (current canonical, post-restructure)
-  const vaultParent = path.dirname(VAULT_ROOT);
+  const legacyVaultRoots = [
+    path.join(os.homedir(), 'Codes/personal/context/obsidian/vault'),
+    path.join(os.homedir(), 'Codes/personal/knowledge/terry-obsidian/vault'),
+  ];
   function resolveEntryPath(p) {
     if (!p) return null;
-    if (path.isAbsolute(p)) return p;
-    if (p.startsWith('~/')) return path.join(os.homedir(), p.slice(2));
+    if (p.startsWith('~/')) p = path.join(os.homedir(), p.slice(2));
+    if (path.isAbsolute(p)) {
+      const legacyRoot = legacyVaultRoots.find(root => p.startsWith(root + path.sep));
+      if (!legacyRoot) return p;
+      p = `vault/${path.relative(legacyRoot, p)}`;
+    }
     if (p.startsWith('vault/')) {
-      const repoRel = remapLegacyVaultPath(p);
-      return path.join(vaultParent, repoRel);
+      const vaultRel = remapLegacyVaultPath(p).slice('vault/'.length);
+      return path.join(VAULT_ROOT, vaultRel);
     }
     if (p.startsWith('From Terry/') || p.startsWith('From AI/') || p.startsWith('My Notes/')) {
       const vaultRel = remapLegacyVaultPath(`vault/${p}`).replace(/^vault\//, '');
@@ -866,7 +855,7 @@ async function main() {
 
       const filePath = path.join(dirPath, file);
       // Canonical stored format: repo-relative ("vault/Public/..." or "vault/Private/...")
-      const storePath = path.relative(vaultParent, filePath);
+      const storePath = path.join('vault', path.relative(VAULT_ROOT, filePath));
 
       // Path-based dedupe: resolve each stored entry path to absolute, compare to filePath
       if (globalIndex.entries.some(e => resolveEntryPath(e.path) === filePath)) continue;

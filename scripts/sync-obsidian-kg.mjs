@@ -25,28 +25,16 @@ import os from 'node:os';
 const args = process.argv.slice(2);
 const argMap = Object.fromEntries(
   args.filter(a => a.startsWith('--') && a.includes('='))
-      .map(a => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v]; }),
+      .map(a => { const separator = a.indexOf('='); return [a.slice(2, separator), a.slice(separator + 1)]; }),
 );
 const FLAGS = new Set(args.filter(a => a.startsWith('--') && !a.includes('=')).map(a => a.replace(/^--/, '')));
 
 const KB_PATH = argMap.kb || process.env.RESEARCH_KB_PATH
-  || path.join(os.homedir(), 'Codes', 'personal', 'terry-papers');
+  || path.join(os.homedir(), 'Codes', 'terry', 'terryum-ai', 'papers');
 const DRY_RUN = FLAGS.has('dry-run');
 
-async function resolveVaultRoot() {
-  if (argMap.vault) return argMap.vault;
-  if (process.env.OBSIDIAN_VAULT_PATH) return process.env.OBSIDIAN_VAULT_PATH;
-  const candidates = [
-    path.join(os.homedir(), 'Codes', 'personal', 'terry-obsidian', 'vault'),
-    path.join(os.homedir(), 'Documents', 'Obsidian Vault'),
-  ];
-  for (const c of candidates) {
-    try { await fs.access(c); return c; } catch {}
-  }
-  return candidates[0];
-}
-
-const VAULT_ROOT = await resolveVaultRoot();
+const VAULT_ROOT = path.resolve(argMap.vault || process.env.OBSIDIAN_VAULT_PATH
+  || path.join(os.homedir(), 'Codes', 'terry', 'context', 'obsidian', 'vault'));
 const TARGET = path.join(VAULT_ROOT, 'Papers KB');
 
 const PREDICATES = [
@@ -209,6 +197,12 @@ function buildOverview(allInsights, edges, generatedAt) {
 }
 
 async function main() {
+  if (!(await fs.stat(VAULT_ROOT).catch(() => null))?.isDirectory()) {
+    console.error(`Vault directory not found: ${VAULT_ROOT}. Specify it with --vault=<path> or OBSIDIAN_VAULT_PATH.`);
+    process.exitCode = 1;
+    return;
+  }
+
   const ki = JSON.parse(await fs.readFile(path.join(KB_PATH, 'knowledge-index.json'), 'utf8'));
   const edges = ki.knowledge_graph?.edges || [];
   const knownSlugs = new Set((ki.paper_list || []).map(p => p.slug));

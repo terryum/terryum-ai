@@ -14,12 +14,9 @@
 
 **원칙**: 한 스킬은 단 하나의 canonical 경로에만 실체(디렉토리)로 존재. 그 외 위치는 모두 심링크.
 
-## 2. 심링크는 절대경로로
+## 2. 저장소 안의 심링크는 상대 경로로
 
-- ❌ `ln -s ../../../terry-artlab-homepage/.claude/skills/post post`
-- ✅ `ln -s /Users/terrytaewoongum/Codes/personal/terryum-ai/.claude/skills/post post`
-
-상대경로는 **워크스페이스 리네임 시 집단 붕괴**한다 (2026-04-21 실제 발생: terry-surveys 심링크 6개가 `terry-artlab-homepage` → `terryum-ai` 리네임으로 일제히 깨짐).
+예를 들어 Site의 `.claude/skills`에서 Obsidian의 `post` 스킬을 연결하려면 `ln -s ../../../../context/obsidian/.claude/skills/post post`를 실행합니다. 전역 `~/.claude/skills`에서 작업공간을 가리키는 링크에는 절대 경로를 사용합니다.
 
 ## 3. `~/.claude/skills/`는 심링크 또는 cross-domain 원본만
 
@@ -36,11 +33,12 @@
 워크스페이스 폴더명 변경, 스킬 디렉토리 재구성, 대규모 이동 직후 실행:
 
 ```bash
-find ~/Codes/personal/*/.claude/skills ~/.claude/skills \
+find ~/Codes/terry/terryum-ai/{site,papers,surveys/framework}/.claude/skills \
+  ~/Codes/terry/context/obsidian/.claude/skills ~/.claude/skills \
   -type l ! -exec test -e {} \; -print
 ```
 
-출력이 비어있어야 정상. 나오면 해당 심링크를 절대경로로 재연결.
+깨진 링크가 나오면 실제 대상이 있는지 확인한 뒤 위 경로 규칙에 따라 다시 연결합니다.
 
 ## 6. 중복·stale 감사 체크리스트
 

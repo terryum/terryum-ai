@@ -25,7 +25,7 @@ const STATE_DIR = path.join(
 const STATE_FILE = path.join(STATE_DIR, 'embedding-milestones.json');
 const WEIGHTS_FILE = path.join(
   os.homedir(),
-  'Codes/personal/terry-papers/config/search-weights.json'
+  'Codes/terry/terryum-ai/papers/config/search-weights.json'
 );
 
 const args = process.argv.slice(2);

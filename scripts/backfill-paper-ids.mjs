@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 const PAPERS_DIR = path.join(REPO_ROOT, 'posts', 'papers');
-const SURVEYS_ROOT = path.resolve(REPO_ROOT, '..', 'terry-surveys', 'surveys');
+const SURVEYS_ROOT = path.resolve(REPO_ROOT, '..', 'surveys', 'framework', 'surveys');
 
 const APPLY = process.argv.includes('--apply');
 

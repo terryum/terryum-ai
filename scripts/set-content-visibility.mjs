@@ -22,7 +22,7 @@ import { fileURLToPath } from 'url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PERSONAL_ROOT = path.dirname(ROOT);
 const CANONICAL_SURVEYS_ROOT = process.env.TERRY_SURVEYS_CONTENTS_ROOT
-  ?? path.join(PERSONAL_ROOT, 'terry-surveys-contents');
+  ?? path.join(PERSONAL_ROOT, 'surveys', 'contents');
 const args = Object.fromEntries(process.argv.slice(2).filter((arg) => arg.startsWith('--')).map((arg) => {
   const [key, ...rest] = arg.slice(2).split('=');
   return [key, rest.length ? rest.join('=') : true];
