@@ -1,0 +1,70 @@
+---
+locale: "ko"
+title: "GR00T 2가 미래 영상과 로봇 행동을 함께 예측하는 이유"
+summary: "NVIDIA는 인간 영상과 로봇 시연을 한 모델에서 학습해 미래 영상과 로봇 행동을 함께 예측했다. Dexter-50에서 평균 성공률은 대상 로봇 시연 없이 40%였고, 과제당 시연 다섯 건으로 미세조정했을 때 95%였다."
+card_summary: "GR00T 2는 로봇 행동이 기록되지 않은 사람의 영상에서도 장면이 어떻게 바뀌는지 배운다. 실행할 때는 여러 카메라의 미래 영상과 로봇이 수행할 행동을 함께 예측한다."
+terrys_memo: ""
+references:
+  - title: "World Simulation with Video Foundation Models for Physical AI"
+    author: "NVIDIA et al. (2025)"
+    description: "GR00T 2가 초기화에 사용한 Cosmos-Predict2.5 영상 확산 모델을 소개한다."
+    arxiv_url: "https://arxiv.org/abs/2511.00062"
+    scholar_url: "https://scholar.google.com/scholar?q=2511.00062"
+    category: "foundational"
+  - title: "DexUMI: Using Human Hand as the Universal Manipulation Interface for Dexterous Manipulation"
+    author: "Xu et al. (2025)"
+    description: "착용형 외골격으로 사람 손 시연을 수집한다. GR00T 2는 이 방식을 조작 시연과 기체 간 전이에 활용한다."
+    arxiv_url: "https://arxiv.org/abs/2505.21864"
+    scholar_url: "https://scholar.google.com/scholar?q=2505.21864"
+    category: "foundational"
+  - title: "π₀.₅: A Vision-Language-Action Model with Open-World Generalization"
+    author: "Physical Intelligence et al. (2025)"
+    description: "여러 데이터 출처를 활용하는 VLA로, 보고서의 YAM 및 Dexter 후학습 비교에 포함된다."
+    arxiv_url: "https://arxiv.org/abs/2504.16054"
+    scholar_url: "https://scholar.google.com/scholar?q=2504.16054"
+    category: "recent"
+---
+
+## TL;DR
+
+GR00T 2는 로봇 행동이 기록되지 않은 사람의 영상에서도 장면이 어떻게 바뀌는지 배운다. 실행할 때는 여러 카메라의 미래 영상과 로봇이 수행할 행동을 함께 예측한다.
+
+## 문제
+
+사람이 물체를 다루는 영상에는 다양한 작업이 담겨 있지만, 로봇이 그대로 실행할 수 있는 명령은 들어 있지 않다. 로봇 원격조작 시연에는 정확한 명령이 기록되지만, 그리퍼와 다지 손처럼 구조가 다른 기체에 새 작업을 가르칠 때마다 시연을 모으는 데 시간이 든다. NVIDIA는 미래 장면 예측을 공통 학습 목표로 삼으면 사람 영상, 휴대형 장치로 모은 시연, 로봇 원격조작 기록을 함께 활용할 수 있는지 살폈다.
+
+## 핵심 아이디어
+
+- **미래 영상과 행동을 함께 생성한다.** 최근 카메라 영상, 로봇의 고유수용 상태, 언어 지시를 받아 여러 시점의 미래 영상과 연속 행동 청크를 예측한다. 행동 토큰은 생성 중인 미래 영상 토큰을 참조한다.
+- **데이터와 로봇 사이의 차이는 입력과 출력에서 처리한다.** 사람 영상에서도 미래 장면을 예측할 수 있다. 로봇 데이터가 있을 때는 행동도 함께 학습한다. 기체별 투영층은 각 로봇 상태와 행동을 공통 트랜스포머에 맞게 변환한다.
+- **기술 전이와 실행 보정을 각각 실험했다.** X-Adapt는 센서가 달린 장갑, UMI 계열 장치, 시뮬레이션을 활용해 대상 로봇에서 원격조작하지 않은 작업을 학습한다. 접촉 정밀도가 필요한 과제는 실물 강화학습으로 후학습한다.
+
+<Figure src="./fig-1.png" caption="그림 1. 범용 로봇을 위한 월드 액션 모델 GR00T 2. 맨 위는 인간과 로봇 데이터를 사용한 사전학습이다. 둘째 줄에서 모델은 언어로 표현한 목표, 1인칭 카메라와 양쪽 손목 카메라의 영상, 로봇 상태를 받아 여러 시점의 미래 영상과 로봇 행동을 함께 예측한다. 셋째 줄의 X-Adapt는 센서로 기록한 사람의 시연(Human → Dexter, Sharpa 손을 장착한 Tianji 로봇), 휴대형·착용형 장치(UMI → YAM, DexUMI → XHAND, DexUMI → Dexter), 시뮬레이션을 통해 새 기술을 학습한다. 시뮬레이션은 사람의 영상 한 건을 활용하거나(Human video → Dexter) 원격조작으로 기록한 G1 움직임을 여러 가상 환경에서 재생한다(G1 real → sim → real). 맨 아래는 실물 로봇과 월드 모델에서 시연 수준을 넘어서는 강화학습 후학습(왼쪽), GR00T 2를 실행하고 유도하는 최신 에이전트(가운데), 이동 조작을 위한 Lightning과 SONIC 전신 제어기(오른쪽)를 보여 준다." />
+
+<Collapsible title="구체적 방법">
+
+Cosmos-Predict2.5-2B에서 초기화한 트랜스포머에 최근 0.8초 동안의 카메라 관측을 넣는다. Wan 2.1 VAE는 카메라별 영상을 압축하고, Cosmos-Reason1은 지시를 인코딩한다. 영상 잠재 표현과 행동에 각각 플로 매칭 손실을 적용한다. 로봇 제어기가 현재 청크를 실행하는 동안 모델은 다음 청크를 계산한다.
+
+사전학습에는 인간 영상 약 40만 시간, UMI 시연 1만 시간, 원격조작 기록 2만 3,500시간을 사용했다. X-Adapt 실험에서는 손 움직임을 리타게팅하고 영상의 외형 차이를 줄였다. 기체에 맞는 시야와 행동을 학습할 수 있도록 대상 로봇에서 수집한 다른 작업의 데이터도 활용했다.
+
+Lightning은 영상 잠재 격자의 가로와 세로 해상도를 각각 절반으로 줄여 영상 토큰을 줄인다. Unitree G1 실험에서는 Jetson Thor에서 추론하는 Lightning이 전신 동작 청크를 생성하고 SONIC이 50 Hz로 관절 목표를 출력한다. 별도의 Agentic GR00T 2 구성에서는 상위 에이전트가 긴 작업을 단계로 나누고, 정책을 호출하며, 실패 후 복구 동작을 실행한다.
+
+</Collapsible>
+
+## 주요 결과
+
+- **기체 간 전이.** Dexter-50 평균 성공률은 제로샷 40%, 과제당 시연 1건으로 LoRA 미세조정했을 때 71%, 5건일 때 95%였다. 이 과제들은 Dexter의 사전학습 데이터에 없었으며 YAM 시연이나 사람 영상에는 등장했다.
+- **정교한 손 조작.** 일곱 가지 후학습 과제에서 완료 성공률은 GR00T 2가 평균 68.6%, Lightning이 34.3%, GR00T 1.7이 0.7%였다. 트럭 조립에서는 두 GR00T 2 모델에 더 쉬운 시작 장면을 사용했다.
+- **접촉이 많은 작업의 강화학습.** 보고서의 그림 5에서 네 과제의 지도 미세조정 성공률은 40~76%였고, GRPO로 수집한 성공 궤적을 다시 학습했을 때 88~98%였다. 각 막대는 실물 로봇에서 50회 시행한 결과다.
+
+<Figure src="./fig-2.png" caption="그림 2. Dexter 시연 0건, 1건, 5건을 사용한 기체 간 전이. Dexter-50 과제는 Dexter의 학습 데이터에 없지만 YAM 원격조작 데이터나 인간 영상 또는 양쪽에 등장한다. 제로샷은 사전학습 모델을 그대로 실행하며, 1샷과 5샷은 각각 Dexter 에피소드 1건과 5건으로 LoRA 미세조정한다. 왼쪽은 50개 과제의 평균 성공률이고 오른쪽은 성공률 구간별 과제 수다. 평가 과제는 시연 5건으로 모델이 학습한 과제(성공률 80% 이상)다. 과제별 결과는 그림 24에 제시한다." />
+
+<Figure src="./tab-1.png" caption="표 1. 후학습 벤치마크. Prog.는 전체 시행의 평균 과제 진행 점수이며 SR은 성공률이다. 두 지표의 범위는 0~100이다. 굵은 글씨는 각 행에서 Prog.와 SR이 가장 높은 값을 나타내며, 각 표의 마지막 행은 과제별 결과의 평균이다. YAM 결과는 과제당 최대 20회 시행에 근거한다. 트럭 조립에서 GR00T 2와 GR00T 2 Lightning은 이전보다 쉬운 시작 장면에서 평가했다. 원래 장면에서 GR00T 2는 20회 중 7회 성공했으며 진행 점수는 94.0이었다. 비교 모델은 π₀.₅(Physical Intelligence 외, 2025), GR00T 1.7(NVIDIA, 2026a), FastWAM(Yuan 외, 2026), MolmoAct2(Fang 외, 2026), FLUX 3 Action(Black Forest Labs, 2026)이다." />
+
+<Video src="https://research.nvidia.com/labs/gear/gr00t-2/assets/video/dexter50_reel.mp4?v=2" type="direct" caption="NVIDIA가 공개한 Dexter-50 실물 로봇 시연." />
+
+## 달성점과 한계점
+
+- **달성점.** 하나의 사전학습 체크포인트를 그리퍼 팔, 다지 손, 휴머노이드에 적용했다. Dexter 실험에서는 대상 로봇이 경험하지 않은 작업으로 지식이 전이되는 정도와 적은 수의 시연이 주는 이득을 측정했다. 접촉이 많은 작업에서는 별도의 실물 후학습으로 완료율을 높였다.
+- **저자가 제시한 한계.** GR00T 2는 촉각을 관측 입력으로 받지 않는다. 어떤 시각 정보와 해상도, 예측 구간이 제어에 필요한지와 실행 중 영상 생성이 얼마나 기여하는지는 열린 문제다.
+- **🤖 평가 범위.** Dexter-50은 다섯 건으로 미세조정했을 때 성공률이 80% 이상인 과제를 골랐다. 제로샷 40%는 이 기준으로 선별된 과제 집합의 평균이다.

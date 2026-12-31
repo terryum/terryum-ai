@@ -1,0 +1,221 @@
+{
+  "slug": "2612-gr00t-2-world-action-model",
+  "post_id": "2612-gr00t-2-world-action-model",
+  "post_number": 99,
+  "node_type": "paper",
+  "content_type": "papers",
+  "status": "published",
+  "visibility": "public",
+  "published_at": "2026-12-31T10:32:54Z",
+  "updated_at": "2026-12-31T10:32:54Z",
+  "source_date": "2026-12",
+  "source_type": "Technical Report",
+  "contribution_type": "system",
+  "source_title": "GR00T 2: Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation",
+  "source_author": "NVIDIA",
+  "source_authors_full": [
+    {
+      "name": "NVIDIA"
+    }
+  ],
+  "source_url": "https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf",
+  "source_project_url": "https://research.nvidia.com/labs/gear/gr00t-2/",
+  "project_title": "GR00T 2",
+  "project_authors": [
+    "NVIDIA"
+  ],
+  "bibtex_key": "nvidia2026gr00t2",
+  "demo_video_url": "https://research.nvidia.com/labs/gear/gr00t-2/assets/video/dexter50_reel.mp4?v=2",
+  "dataset_url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K",
+  "domain": "robotics",
+  "subfields": [
+    "world-action-models",
+    "robot-learning",
+    "dexterous-manipulation"
+  ],
+  "taxonomy_primary": "robotics/brain/vla",
+  "taxonomy_secondary": [
+    "robotics/hand/dexterous"
+  ],
+  "key_concepts": [
+    "world-action model",
+    "joint video-action prediction",
+    "cross-embodiment transfer",
+    "Human-1M",
+    "DexUMI",
+    "GRPO-induced self-imitation",
+    "whole-body loco-manipulation"
+  ],
+  "methodology": [
+    "flow matching",
+    "multimodal pretraining",
+    "LoRA adaptation",
+    "reinforcement learning",
+    "motion retargeting"
+  ],
+  "cover_image": "./cover.webp",
+  "cover_thumb": "./cover-thumb.webp",
+  "cover_figure_number": 1,
+  "cover_caption": "Figure 1: We introduce GR00T 2, a world-action model for general-purpose robots. Top: GR00T 2 pretrains on human and robot data. Second row: given a language goal, multi-view video from the egocentric and both wrist cameras, and the robot state, GR00T 2 jointly predicts multi-view future video and robot actions. Third row: with X-Adapt, GR00T 2 learns a new robot skill from sensorized human demonstrations (Human →Dexter, a Tianji robot with Sharpa hands), from handheld and wearable capture devices (UMI →YAM, DexUMI →XHAND, and DexUMI →Dexter), and through simulation, either from a single human video (Human video →Dexter) or by replaying teleoperated G1 motions across varied simulated scenes (G1 real →sim →real). Bottom: RL post-training on real robots and in a world model improves GR00T 2 beyond its demonstrations (left), a frontier agent runs and steers GR00T 2 (center), and GR00T 2 Lightning directs the SONIC whole-body controller for humanoid loco-manipulation (right).",
+  "thumb_source": "./fig-3.png",
+  "figures": [
+    {
+      "number": 1,
+      "src": "./fig-1.png",
+      "caption": "Figure 1: We introduce GR00T 2, a world-action model for general-purpose robots. Top: GR00T 2 pretrains on human and robot data. Second row: given a language goal, multi-view video from the egocentric and both wrist cameras, and the robot state, GR00T 2 jointly predicts multi-view future video and robot actions. Third row: with X-Adapt, GR00T 2 learns a new robot skill from sensorized human demonstrations (Human →Dexter, a Tianji robot with Sharpa hands), from handheld and wearable capture devices (UMI →YAM, DexUMI →XHAND, and DexUMI →Dexter), and through simulation, either from a single human video (Human video →Dexter) or by replaying teleoperated G1 motions across varied simulated scenes (G1 real →sim →real). Bottom: RL post-training on real robots and in a world model improves GR00T 2 beyond its demonstrations (left), a frontier agent runs and steers GR00T 2 (center), and GR00T 2 Lightning directs the SONIC whole-body controller for humanoid loco-manipulation (right).",
+      "caption_ko": "그림 1. 범용 로봇을 위한 월드 액션 모델 GR00T 2. 맨 위는 인간과 로봇 데이터를 사용한 사전학습이다. 둘째 줄에서 모델은 언어로 표현한 목표, 1인칭 카메라와 양쪽 손목 카메라의 영상, 로봇 상태를 받아 여러 시점의 미래 영상과 로봇 행동을 함께 예측한다. 셋째 줄의 X-Adapt는 센서로 기록한 사람의 시연(Human → Dexter, Sharpa 손을 장착한 Tianji 로봇), 휴대형·착용형 장치(UMI → YAM, DexUMI → XHAND, DexUMI → Dexter), 시뮬레이션을 통해 새 기술을 학습한다. 시뮬레이션은 사람의 영상 한 건을 활용하거나(Human video → Dexter) 원격조작으로 기록한 G1 움직임을 여러 가상 환경에서 재생한다(G1 real → sim → real). 맨 아래는 실물 로봇과 월드 모델에서 시연 수준을 넘어서는 강화학습 후학습(왼쪽), GR00T 2를 실행하고 유도하는 최신 에이전트(가운데), 이동 조작을 위한 Lightning과 SONIC 전신 제어기(오른쪽)를 보여 준다."
+    },
+    {
+      "number": 2,
+      "src": "./fig-2.png",
+      "caption": "Figure 2: Cross-embodiment transfer to Dexter with 0, 1, and 5 Dexter episodes. Results on the Dexter-50 tasks, which have no Dexter training data but appear in YAM teleoperation data, human video, or both. Zero-shot runs the pretrained model directly, while 1-shot and 5-shot fine-tune it with LoRA on 1 or 5 Dexter episodes. Left: average success rate over the 50 tasks. Right: number of tasks in each success-rate range. The tasks are those the model learns with five episodes (at least 80% success). Per-task results are in Fig. 24.",
+      "caption_ko": "그림 2. Dexter 시연 0건, 1건, 5건을 사용한 기체 간 전이. Dexter-50 과제는 Dexter의 학습 데이터에 없지만 YAM 원격조작 데이터나 인간 영상 또는 양쪽에 등장한다. 제로샷은 사전학습 모델을 그대로 실행하며, 1샷과 5샷은 각각 Dexter 에피소드 1건과 5건으로 LoRA 미세조정한다. 왼쪽은 50개 과제의 평균 성공률이고 오른쪽은 성공률 구간별 과제 수다. 평가 과제는 시연 5건으로 모델이 학습한 과제(성공률 80% 이상)다. 과제별 결과는 그림 24에 제시한다."
+    },
+    {
+      "number": 3,
+      "src": "./fig-3.png",
+      "caption": "Figure 3: Representative tasks from the two post-training benchmarks. Hot Wheels Assembly on YAM (top) and Make Shipping Label on Dexter (bottom).",
+      "caption_ko": "그림 3. 두 후학습 벤치마크의 대표 과제. 위는 YAM의 Hot Wheels 조립이고 아래는 Dexter의 배송 라벨 제작이다."
+    },
+    {
+      "number": 5,
+      "src": "./fig-5.png",
+      "caption": "Figure 5: Real-robot post-training on four contact-rich manipulation tasks. Labels report success rates, and whiskers are 95% Wilson intervals over 50 trials per bar. Bold marks each task’s best method. GRPO and GRPO-induced self-imitation update GR00T 2 directly, whereas residual RL learns a correction policy on top of a frozen GR00T 2. GRPO-induced self-imitation trains on successful GRPO rollouts. *Evaluated with CPS sampling noise.",
+      "caption_ko": "그림 5. 접촉이 많은 네 가지 조작 과제에서 실물 로봇으로 수행한 후학습. 숫자는 성공률이며 오차 막대는 막대당 50회 시행에 대한 95% 윌슨 구간이다. 굵은 글씨는 과제별 최상위 방법을 나타낸다. GRPO와 GRPO 유도 자기모방은 GR00T 2를 직접 갱신하며, 잔차 강화학습은 GR00T 2를 고정한 채 보정 정책을 학습한다. GRPO 유도 자기모방은 성공한 GRPO 실행 궤적으로 학습한다. 별표는 CPS 샘플링 노이즈를 적용해 평가한 과제다."
+    }
+  ],
+  "tables": [
+    {
+      "number": 1,
+      "src": "./tab-1.png",
+      "caption": "Table 1: Post-training benchmarks. For each model, Prog. is the average task progress score across all trials and SR is the success rate, both on a scale from 0 to 100. Bold marks the best Prog. and SR in each row, and the last row of each table averages its tasks. Each YAM result is based on up to 20 trials. On Truck Assembly, GR00T 2 and GR00T 2 Lightning were evaluated on a revised, easier set of start scenes, and on the original scenes GR00T 2 succeeds in 7 of 20 trials with a progress score of 94.0. Baselines: π0.5 (Physical Intelligence et al., 2025), GR00T 1.7 (NVIDIA, 2026a), FastWAM (Yuan et al., 2026), MolmoAct2 (Fang et al., 2026), and FLUX 3 Action (Black Forest Labs, 2026).",
+      "caption_ko": "표 1. 후학습 벤치마크. Prog.는 전체 시행의 평균 과제 진행 점수이며 SR은 성공률이다. 두 지표의 범위는 0~100이다. 굵은 글씨는 각 행에서 Prog.와 SR이 가장 높은 값을 나타내며, 각 표의 마지막 행은 과제별 결과의 평균이다. YAM 결과는 과제당 최대 20회 시행에 근거한다. 트럭 조립에서 GR00T 2와 GR00T 2 Lightning은 이전보다 쉬운 시작 장면에서 평가했다. 원래 장면에서 GR00T 2는 20회 중 7회 성공했으며 진행 점수는 94.0이었다. 비교 모델은 π₀.₅(Physical Intelligence 외, 2025), GR00T 1.7(NVIDIA, 2026a), FastWAM(Yuan 외, 2026), MolmoAct2(Fang 외, 2026), FLUX 3 Action(Black Forest Labs, 2026)이다."
+    }
+  ],
+  "terrys_memo": "",
+  "ai_summary": {
+    "one_liner": "GR00T 2 couples multi-view future video with robot action prediction and adapts the same pretrained checkpoint across robot embodiments.",
+    "problem": "Human video provides diverse physical experience but lacks robot action labels, while collecting precise robot demonstrations across embodiments is costly.",
+    "solution": "Train a shared video-action flow model on human video, UMI and robot trajectories, then use embodiment-specific projections, few-shot adaptation and interactive post-training where needed.",
+    "key_result": "On the 50 Dexter tasks selected for learnability with five demonstrations, mean success was 40% zero-shot, 71% after one demonstration and 95% after five.",
+    "limitations": [
+      "The model does not take tactile observations as inputs.",
+      "The amount and resolution of future video needed for control remain unknown.",
+      "Dexter-50 conditions its aggregate on tasks reaching 80% success in the five-shot setting."
+    ]
+  },
+  "relations": [
+    {
+      "target": "2505-dexumi",
+      "type": "usesMethodIn",
+      "note": "Sections 4.4 and E adapt the wearable DexUMI interface for GR00T 2 data collection and robot transfer."
+    },
+    {
+      "target": "2602-humanplus-humanoid-shadowing",
+      "type": "sharesGoalWith",
+      "note": "Both use large-scale egocentric human video to improve dexterous robot manipulation."
+    },
+    {
+      "target": "2606-t-rex-tactile-reactive-dexterous",
+      "type": "sharesTopicWith",
+      "note": "T-Rex provides a comparison for fingertip sensing and fast contact-responsive control, an open input modality in GR00T 2."
+    },
+    {
+      "target": "2612-pi1-action-native",
+      "type": "sharesTopicWith",
+      "note": "Both couple video and action objectives, with different designs for future video at policy inference."
+    }
+  ],
+  "research_gaps": [
+    {
+      "question": "Which parts of the future need to be predicted, at what resolution and horizon, and how much benefit comes from video generation during inference?",
+      "source": "author",
+      "relates_to": [
+        "joint video-action prediction"
+      ]
+    },
+    {
+      "question": "How should force and tactile inputs enter the WAM, and at what update rate?",
+      "source": "author",
+      "relates_to": [
+        "dexterous-manipulation"
+      ]
+    },
+    {
+      "question": "How much target-robot data is needed to specify a new embodiment, and how do returns per hour compare across human video, UMI and teleoperation?",
+      "source": "author",
+      "relates_to": [
+        "cross-embodiment transfer"
+      ]
+    },
+    {
+      "question": "How would the zero-shot estimate change on a task list fixed before five-shot screening?",
+      "source": "ai_analysis",
+      "relates_to": [
+        "cross-embodiment transfer"
+      ]
+    }
+  ],
+  "future_directions": [
+    {
+      "direction": "Compare spatial and temporal video targets and separate training-only prediction from joint prediction at inference.",
+      "source": "author",
+      "relates_to": [
+        "world-action model"
+      ]
+    },
+    {
+      "direction": "Integrate force and touch inputs and evaluate which rate and control interface preserve the pretrained visual prior.",
+      "source": "author",
+      "relates_to": [
+        "dexterous-manipulation"
+      ]
+    },
+    {
+      "direction": "Estimate marginal policy gains per data source and reduce embodiment bring-up data.",
+      "source": "author",
+      "relates_to": [
+        "cross-embodiment transfer"
+      ]
+    },
+    {
+      "direction": "Report transfer on a fixed task universe alongside results on tasks screened for few-shot learnability.",
+      "source": "ai_analysis",
+      "relates_to": [
+        "cross-embodiment transfer"
+      ]
+    }
+  ],
+  "next_reading": [
+    {
+      "slug": "2505-dexumi",
+      "reason": "Read the original exoskeleton and visual alignment method before Appendix E."
+    },
+    {
+      "slug": "2602-humanplus-humanoid-shadowing",
+      "reason": "Compare human-video scaling with a dedicated human-to-robot mid-training stage."
+    },
+    {
+      "slug": "2606-t-rex-tactile-reactive-dexterous",
+      "reason": "Compare joint video-action control with fast tactile action refinement."
+    },
+    {
+      "slug": "2612-pi1-action-native",
+      "reason": "Compare how future video participates in training and deployment."
+    }
+  ],
+  "thumb_extract": {
+    "left": 924,
+    "top": 217,
+    "width": 166,
+    "height": 166
+  },
+  "google_scholar_url": "https://scholar.google.com/scholar?q=GR00T-2-Scaling-Robot",
+  "reading_time_min": 4,
+  "tags": [
+    "robotics",
+    "world-action-model",
+    "dexterous-manipulation",
+    "cross-embodiment-transfer"
+  ]
+}

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-31T09:26:03.026Z",
-  "total_posts": 98,
+  "generated_at": "2026-12-31T10:34:10.811Z",
+  "total_posts": 99,
   "posts": [
     {
       "post_number": 1,
@@ -7607,6 +7607,91 @@
       "taxonomy_secondary": [],
       "visibility": "public",
       "allowed_groups": []
+    },
+    {
+      "post_number": 99,
+      "slug": "2612-gr00t-2-world-action-model",
+      "content_type": "papers",
+      "title_en": "GR00T 2: Learning Robot Actions by Predicting Future Video",
+      "title_ko": "GR00T 2가 미래 영상과 로봇 행동을 함께 예측하는 이유",
+      "summary_ko": "GR00T 2는 로봇 행동이 기록되지 않은 사람의 영상에서도 장면이 어떻게 바뀌는지 배운다. 실행할 때는 여러 카메라의 미래 영상과 로봇이 수행할 행동을 함께 예측한다.",
+      "summary_en": "GR00T 2 learns how scenes change from human video that carries no robot action labels. At deployment it jointly predicts multi-view future video and the actions the robot will execute.",
+      "cover_image": "./cover.webp",
+      "cover_thumb": "./cover-thumb.webp",
+      "domain": "robotics",
+      "subfields": [
+        "world-action-models",
+        "robot-learning",
+        "dexterous-manipulation"
+      ],
+      "key_concepts": [
+        "world-action model",
+        "joint video-action prediction",
+        "cross-embodiment transfer",
+        "Human-1M",
+        "DexUMI",
+        "GRPO-induced self-imitation",
+        "whole-body loco-manipulation"
+      ],
+      "methodology": [
+        "flow matching",
+        "multimodal pretraining",
+        "LoRA adaptation",
+        "reinforcement learning",
+        "motion retargeting"
+      ],
+      "contribution_type": "system",
+      "tags": [
+        "robotics",
+        "world-action-model",
+        "dexterous-manipulation",
+        "cross-embodiment-transfer"
+      ],
+      "source_author": "NVIDIA",
+      "source_date": "2026-12",
+      "published_at": "2026-12-31T10:32:54Z",
+      "citation_count": null,
+      "ai_summary": {
+        "one_liner": "GR00T 2 couples multi-view future video with robot action prediction and adapts the same pretrained checkpoint across robot embodiments.",
+        "problem": "Human video provides diverse physical experience but lacks robot action labels, while collecting precise robot demonstrations across embodiments is costly.",
+        "solution": "Train a shared video-action flow model on human video, UMI and robot trajectories, then use embodiment-specific projections, few-shot adaptation and interactive post-training where needed.",
+        "key_result": "On the 50 Dexter tasks selected for learnability with five demonstrations, mean success was 40% zero-shot, 71% after one demonstration and 95% after five.",
+        "limitations": [
+          "The model does not take tactile observations as inputs.",
+          "The amount and resolution of future video needed for control remain unknown.",
+          "Dexter-50 conditions its aggregate on tasks reaching 80% success in the five-shot setting."
+        ]
+      },
+      "relations": [
+        {
+          "target": "2505-dexumi",
+          "type": "usesMethodIn",
+          "note": "Sections 4.4 and E adapt the wearable DexUMI interface for GR00T 2 data collection and robot transfer."
+        },
+        {
+          "target": "2602-humanplus-humanoid-shadowing",
+          "type": "sharesGoalWith",
+          "note": "Both use large-scale egocentric human video to improve dexterous robot manipulation."
+        },
+        {
+          "target": "2606-t-rex-tactile-reactive-dexterous",
+          "type": "sharesTopicWith",
+          "note": "T-Rex provides a comparison for fingertip sensing and fast contact-responsive control, an open input modality in GR00T 2."
+        },
+        {
+          "target": "2612-pi1-action-native",
+          "type": "sharesTopicWith",
+          "note": "Both couple video and action objectives, with different designs for future video at policy inference."
+        }
+      ],
+      "idea_status": null,
+      "related_posts": null,
+      "taxonomy_primary": "robotics/brain/vla",
+      "taxonomy_secondary": [
+        "robotics/hand/dexterous"
+      ],
+      "visibility": "public",
+      "allowed_groups": []
     }
   ],
   "knowledge_graph": {
@@ -9229,6 +9314,26 @@
       {
         "from": "2612-pi1-action-native",
         "to": "2609-astra-llm-as-robot-policy",
+        "type": "sharesTopicWith"
+      },
+      {
+        "from": "2612-gr00t-2-world-action-model",
+        "to": "2505-dexumi",
+        "type": "usesMethodIn"
+      },
+      {
+        "from": "2612-gr00t-2-world-action-model",
+        "to": "2602-humanplus-humanoid-shadowing",
+        "type": "sharesGoalWith"
+      },
+      {
+        "from": "2612-gr00t-2-world-action-model",
+        "to": "2606-t-rex-tactile-reactive-dexterous",
+        "type": "sharesTopicWith"
+      },
+      {
+        "from": "2612-gr00t-2-world-action-model",
+        "to": "2612-pi1-action-native",
         "type": "sharesTopicWith"
       }
     ],
